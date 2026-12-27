@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主流经济学流派的思维框架 · 十三派解剖图谱</title>
+<style>
+:root{
+  --ink:#141f2e; --ink2:#2b3d52; --paper:#f5f2ea; --line:#e0dacd; --muted:#6d7c8c;
+  --gold:#b0831f; --card:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+ line-height:1.8;font-size:16px}
+h1,h2,h3,h4{margin:0;font-family:"Songti SC","Noto Serif CJK SC",serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* HERO */
+.hero{background:radial-gradient(120% 140% at 85% 10%,#254a6b 0%,#152a40 60%,#0f1e2e 100%);
+ color:#f2eee4;padding:64px 0 52px;position:relative;overflow:hidden}
+.hero .grid-bg{position:absolute;inset:0;opacity:.16;
+ background-image:linear-gradient(rgba(184,137,43,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(184,137,43,.5) 1px,transparent 1px);
+ background-size:56px 56px;mask-image:radial-gradient(70% 80% at 70% 30%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative}
+.kicker{color:var(--gold);letter-spacing:.34em;font-size:12.5px;margin-bottom:16px}
+.hero h1{font-size:42px;line-height:1.26;letter-spacing:1px}
+.hero h1 em{font-style:normal;color:#e6c36e}
+.hero .sub{margin-top:18px;max-width:820px;color:#c9d6e2;font-size:15.5px}
+.hero .note{margin-top:22px;display:inline-block;border-left:3px solid var(--gold);
+ padding:10px 16px;background:rgba(255,255,255,.06);font-size:14.5px;color:#dde6ee}
+.hero .note b{color:#e6c36e;font-weight:normal}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:60;background:rgba(245,242,234,.97);backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(20,31,46,.07)}
+.nav-in{max-width:1200px;margin:0 auto;padding:9px 24px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.nav-in .lbl{font-size:11.5px;color:var(--muted);letter-spacing:.18em;margin-right:4px}
+.nav-in a{font-size:12.5px;color:var(--ink2);text-decoration:none;padding:4px 10px;border-radius:18px;
+ border:1px solid transparent;white-space:nowrap;transition:.18s}
+.nav-in a:hover{background:#e8e3d7;border-color:var(--line)}
+.nav-in a.on{background:var(--ink);color:#fff}
+
+/* 通用 */
+.sec-t{display:flex;align-items:baseline;gap:14px;margin:58px 0 20px;border-bottom:2px solid var(--ink);padding-bottom:11px}
+.sec-t h2{font-size:26px;letter-spacing:1px}
+.sec-t .en{font-size:12.5px;color:var(--muted);letter-spacing:.2em}
+.lead{background:#fff;border-left:4px solid var(--gold);padding:18px 22px;margin:20px 0;font-size:15px;color:#3a4959}
+.lead b{color:var(--ink)}
+
+/* 总览墙 */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 10px}
+.wcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ac);
+ padding:14px 15px 16px;text-decoration:none;color:var(--ink);transition:.2s;display:block}
+.wcard:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,31,46,.13)}
+.wcard .n{font-family:Georgia,serif;font-size:11.5px;color:var(--ac);letter-spacing:.1em}
+.wcard h4{font-size:15.5px;margin:5px 0 6px;letter-spacing:.5px}
+.wcard .q{font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.wcard .m{font-size:13.5px;color:#3d4c5e;border-top:1px dashed var(--line);padding-top:7px;line-height:1.65}
+
+/* 学派卡 */
+.school{background:#fff;border:1px solid var(--line);margin:30px 0;overflow:hidden;
+ box-shadow:0 3px 16px rgba(20,31,46,.06)}
+.s-head{display:flex;gap:20px;align-items:flex-start;padding:24px 26px;
+ background:linear-gradient(115deg,var(--ac),rgba(0,0,0,.25)),var(--ac);color:#fff}
+.s-num{font-family:Georgia,serif;font-size:44px;line-height:1;opacity:.5;flex:0 0 auto}
+.s-head h2{font-size:25px;letter-spacing:1px}
+.s-head .en{font-size:12.5px;opacity:.85;letter-spacing:.16em;margin-top:3px}
+.s-head .who{font-size:13px;opacity:.9;margin-top:7px}
+.s-q{margin-top:11px;font-size:15.5px;background:rgba(255,255,255,.15);padding:8px 14px;
+ border-radius:3px;display:inline-block}
+.s-q b{font-weight:normal;opacity:.8;margin-right:6px;font-size:13px}
+
+.mindbar{background:#1c2b3e;color:#f0ece2;padding:14px 26px;font-size:15.5px;
+ display:flex;gap:12px;align-items:baseline;border-left:5px solid var(--ac)}
+.mindbar span{flex:0 0 auto;font-size:11.5px;letter-spacing:.22em;color:var(--gold)}
+.mindbar b{font-weight:normal;color:#fff}
+.mindbar em{font-style:normal;color:#e6c36e}
+
+.g9{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);padding:1px}
+.g{background:#fff;padding:14px 16px 16px}
+.g .gi{display:inline-block;font-family:Georgia,serif;font-size:11px;color:#fff;background:var(--ac);
+ padding:2px 7px;border-radius:2px;letter-spacing:.08em;margin-bottom:7px}
+.g b{display:block;font-size:13px;color:var(--ac);letter-spacing:.12em;margin:2px 0 6px}
+.g p{margin:0;font-size:14px;color:#3c4b5d;line-height:1.72}
+.g p .k{color:var(--ink);font-weight:bold}
+.g.chain{background:#fbfaf6}
+.g.chain p .ar{color:var(--ac);font-weight:bold;padding:0 2px}
+
+.blind{display:flex;gap:14px;padding:14px 26px 16px;background:#fdf8ec;border-top:1px solid var(--line)}
+.blind .t{flex:0 0 auto;font-size:11.5px;letter-spacing:.2em;color:#a8632a;padding-top:2px}
+.blind p{margin:0;font-size:14.5px;color:#4a3c28;line-height:1.75}
+
+/* 对照表 */
+table.mx{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;margin:16px 0}
+table.mx th{background:var(--ink);color:#f3efe5;padding:10px 10px;text-align:left;font-weight:normal;letter-spacing:.05em}
+table.mx th.st{position:sticky;top:46px;z-index:5}
+table.mx td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+table.mx tr:hover td{background:#faf8f2}
+table.mx td:first-child{font-weight:bold;white-space:nowrap;background:#faf8f2}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;background:#eee9dc;color:#5c6b7b;margin:1px 2px 1px 0}
+
+/* 坐标系 */
+.axis-box{background:#fff;border:1px solid var(--line);padding:20px;margin:18px 0}
+.plot{position:relative;width:100%;height:520px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);
+ margin:12px 0 8px;background:linear-gradient(90deg,rgba(20,31,46,.04) 1px,transparent 1px) 0 0/10% 100%,
+ linear-gradient(rgba(20,31,46,.04) 1px,transparent 1px) 0 0/100% 10%}
+.plot .ax{position:absolute;font-size:12px;color:var(--muted);letter-spacing:.1em}
+.plot .ax.x{bottom:-26px;right:0}
+.plot .ax.y{top:-24px;left:0}
+.plot .ax.x2{top:8px;left:8px;font-size:11.5px}
+.plot .ax.y2{bottom:8px;right:8px;font-size:11.5px}
+.pt{position:absolute;transform:translate(-50%,-50%);background:var(--ac);color:#fff;font-size:12px;
+ padding:3px 9px;border-radius:14px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:default}
+.pt:hover{z-index:9;transform:translate(-50%,-50%) scale(1.08)}
+
+/* 决策指南 */
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.dec .d{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ac);padding:14px 18px}
+.dec .d h4{font-size:15px;margin-bottom:6px}
+.dec .d .sit{font-size:13px;color:var(--muted);margin-bottom:6px}
+.dec .d p{font-size:14px;margin:4px 0;color:#3d4c5e}
+.dec .d .pk{font-size:13.5px;color:var(--ac);margin-top:6px}
+
+/* 层级图 */
+.layerbox{background:#fff;border:1px solid var(--line);padding:22px;margin:16px 0}
+.lrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lrow:last-child{border:none}
+.lrow .lv{flex:0 0 108px;font-size:12.5px;color:var(--gold);letter-spacing:.1em;padding-top:3px}
+.lrow .cnt{flex:1}
+.pill{display:inline-block;background:#f7f4ec;border:1px solid var(--line);border-bottom:2px solid var(--ac);
+ padding:4px 11px;font-size:13px;margin:3px 4px 3px 0;border-radius:3px}
+.pill i{font-style:normal;font-size:11px;color:var(--muted);margin-left:5px}
+
+footer{background:var(--ink);color:#b6c4d1;padding:42px 0 46px;margin-top:56px;font-size:14px}
+footer h3{color:#e6c36e;font-size:18px;margin-bottom:12px;letter-spacing:1px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+footer ul{margin:6px 0;padding-left:18px}
+footer li{margin:5px 0}
+footer .tip{font-size:12.5px;color:#8595a5;margin-top:20px;border-top:1px solid #344757;padding-top:13px}
+#top{position:fixed;right:24px;bottom:28px;width:42px;height:42px;border-radius:50%;background:var(--ink);
+ color:#e6c36e;border:none;font-size:17px;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:70}
+@media(max-width:980px){.wall{grid-template-columns:repeat(2,1fr)}.g9{grid-template-columns:1fr}.dec{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr}.hero h1{font-size:30px}.plot{height:440px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+ <div class="grid-bg"></div>
+ <div class="wrap">
+  <div class="kicker">A COMPARATIVE ANATOMY OF ECONOMIC FRAMEWORKS</div>
+  <h1>主流经济学流派的<em>思维框架</em><br>十三派 · 同一套九宫格解剖</h1>
+  <p class="sub">本图谱不给结论，只给"眼镜"。十三个流派，全部拆进<strong>同一套九格框架</strong>——人性假设、世界隐喻、分析单位、核心机制、时间视野、均衡观、政策处方、关键概念、失效边界。因为格子对齐了，分歧才看得见：它们往往不在事实上对立，而在<strong>假设层</strong>分岔。</p>
+  <div class="note">读法：<b>先看"心智模型"一句话 → 再逐格对照 → 最后看"失效边界"</b>。一个框架的价值，一半在于它解释什么，另一半在于它解释不了什么。</div>
+ </div>
+</div>
+
+<div class="nav">
+ <div class="nav-in">
+  <span class="lbl">流派</span>
+  <a href="#ov">总览</a>
+  <a href="#p1">①重商</a><a href="#p2">②重农</a><a href="#p3">③古典</a><a href="#p4">④马克思</a>
+  <a href="#p5">⑤新古典</a><a href="#p6">⑥奥地利</a><a href="#p7">⑦制度</a><a href="#p8">⑧熊彼特</a>
+  <a href="#p9">⑨凯恩斯</a><a href="#p10">⑩货币/芝加哥</a><a href="#p11">⑪新古典宏观</a>
+  <a href="#p12">⑫公共选择</a><a href="#p13">⑬行为信息</a>
+  <a href="#cmp">异同</a><a href="#map">坐标</a><a href="#use">调用指南</a>
+ </div>
+</div>
+
+<div class="wrap">
+
+<div id="ov">
+ <div class="sec-t"><h2>总览墙</h2><span class="en">OVERVIEW · 十三派一句话心智模型</span></div>
+ <div class="wall">
+  <a class="wcard" href="#p1" style="--ac:#8a5a3b"><div class="n">1500–1750</div><h4>重商主义</h4><div class="q">国家如何富强？</div><div class="m">世界财富是固定存量，贸易是拔河：顺差进金银，金银即国力。</div></a>
+  <a class="wcard" href="#p2" style="--ac:#5f7a4a"><div class="n">1750–1780</div><h4>重农学派</h4><div class="q">财富从哪里长出来？</div><div class="m">经济是一具身体，土地产出"纯产品"，流通一堵就是病。</div></a>
+  <a class="wcard" href="#p3" style="--ac:#1f5f7a"><div class="n">1776–1870</div><h4>古典政治经济学</h4><div class="q">分工与增长从何而来？</div><div class="m">自利经竞争转化为公益；长期看，产出由生产能力决定。</div></a>
+  <a class="wcard" href="#p4" style="--ac:#a63d40"><div class="n">1867–</div><h4>马克思主义</h4><div class="q">增长的果实归谁？</div><div class="m">利润是未被支付的劳动；危机不是故障，是常态。</div></a>
+  <a class="wcard" href="#p5" style="--ac:#2b5d8c"><div class="n">1871–</div><h4>新古典（边际革命）</h4><div class="q">稀缺资源如何配置？</div><div class="m">价值在边际上决定，价格是配平供需的那把剪刀。</div></a>
+  <a class="wcard" href="#p6" style="--ac:#7a4a86"><div class="n">1871–</div><h4>奥地利学派</h4><div class="q">分散的知识如何被协调？</div><div class="m">市场不是状态而是发现过程，价格是压缩知识的信号。</div></a>
+  <a class="wcard" href="#p7" style="--ac:#3d7a6b"><div class="n">1900–</div><h4>制度经济学</h4><div class="q">为什么有的国富有的国穷？</div><div class="m">交易成本为正，产权界定决定效率，历史会锁死路径。</div></a>
+  <a class="wcard" href="#p8" style="--ac:#b5651d"><div class="n">1911–</div><h4>熊彼特 / 演化经济学</h4><div class="q">增长为什么是"跳变"的？</div><div class="m">资本主义的本质是创造性破坏，企业家是断裂的源头。</div></a>
+  <a class="wcard" href="#p9" style="--ac:#c07a1e"><div class="n">1936–</div><h4>凯恩斯主义</h4><div class="q">为什么会有非自愿失业？</div><div class="m">产出由有效需求决定；短期里，市场可以长期停在失业上。</div></a>
+  <a class="wcard" href="#p10" style="--ac:#4a5fa8"><div class="n">1960–</div><h4>货币主义 / 芝加哥</h4><div class="q">通胀从哪来？价格该不该管？</div><div class="m">通胀永远是货币现象；多数"失灵"其实是价格被管住了。</div></a>
+  <a class="wcard" href="#p11" style="--ac:#0e7490"><div class="n">1970–</div><h4>新古典宏观</h4><div class="q">政策真的有效吗？</div><div class="m">人会理性预期，政策被预期抵消；所以规则优于相机抉择。</div></a>
+  <a class="wcard" href="#p12" style="--ac:#6b7280"><div class="n">1960–</div><h4>公共选择学派</h4><div class="q">政府会做好事吗？</div><div class="m">政客与官僚也是自利人；政府失灵常常比市场失灵更贵。</div></a>
+  <a class="wcard" href="#p13" style="--ac:#b04a72"><div class="n">1970–</div><h4>行为与信息经济学</h4><div class="q">真人怎么决策？信息不均怎么办？</div><div class="m">偏误是系统性的，信息是不对称的——但因此可被设计。</div></a>
+ </div>
+
+ <div class="lead">
+  <b>为什么要用"同一套九宫格"？</b>读经济思想史最常见的失败，是把各派记成一堆散落的名词。可一旦把十三个流派强行塞进同样的九个格子，你会发现：<b>真正不同的往往只有三格</b>——人性假设、时间视野、均衡观。其余的分歧，都是这三格推出来的。这九格，就是你的"框架对照表"。
+ </div>
+</div>
+
+<!-- 1 重商主义 -->
+<section class="school" id="p1" style="--ac:#8a5a3b">
+ <div class="s-head">
+  <div class="s-num">01</div>
+  <div>
+   <h2>重商主义</h2>
+   <div class="en">MERCANTILISM · 约1500–1750</div>
+   <div class="who">托马斯·孟、柯尔贝尔、约翰·劳 | 掘墓人：休谟、斯密</div>
+   <div class="s-q"><b>核心提问</b>民族国家如何在竞争中富强？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>世界财富是一块<em>固定大小的饼</em>：出口多于进口，金银就流进来；金银能买战船和军队，所以顺差即国力。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p>人逐利，国家更逐强。国际关系不是交易而是<span class="k">长期竞争</span>，和平只是战争的间歇。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">国库是一只钱袋</span>：经济活动的意义在于让袋子变鼓；账房比书房更接近真相。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">民族国家</span>，而非个人或企业。个人致富是手段，国家富强才是目的。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>关税与补贴<span class="ar">→</span>出口&gt;进口<span class="ar">→</span>金银净流入<span class="ar">→</span>货币增多<span class="ar">→</span>工商业与就业扩张<span class="ar">→</span>国力上升。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">即期与存量</span>。关心此刻国库里有多少金银，不关心长期生产率。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p><span class="k">零和</span>：一国之得必为他国之失。因此产生"贸易嫉妒"——见邻国繁荣如自己失血。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p>高关税、出口补贴、<span class="k">航海法</span>、殖民地垄断、禁金银出口、国家办工场。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>贸易顺差、金银本位、幼稚产业保护、产业政策的第一次大规模实验（柯尔贝尔）。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>把"交换媒介"当成了"财富本身"。休谟证明顺差会自动消失：<span class="k">金银流入→物价上涨→出口变贵→顺差归零</span>。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>看不见"生产能力"这一层。西班牙运回美洲的金银，最终推高本国物价、摧毁本国工业，金银转手流入英法荷——攒到了钱，丢掉了产业。今天凡是"顺差崇拜"与"零和技术观"，都是它的回声。</p></div>
+</section>
+
+<!-- 2 重农学派 -->
+<section class="school" id="p2" style="--ac:#5f7a4a">
+ <div class="s-head">
+  <div class="s-num">02</div>
+  <div>
+   <h2>重农学派</h2>
+   <div class="en">PHYSIOCRACY · 约1750–1780</div>
+   <div class="who">魁奈、杜尔哥、老米拉波 | 被称为"经济学第一所学校"</div>
+   <div class="s-q"><b>核心提问</b>财富究竟从哪里"长"出来？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>经济是<em>一具有机身体</em>：土地每年"白送"一份净剩余（纯产品），养活所有阶级；身体会自己好，医生只需要别乱动手。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p>人追求幸福，受<span class="k">自然法</span>支配；社会存在先于人为设计的"自然秩序"。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">血液循环</span>：魁奈是宫廷御医，把粮食与货币的往复流动画成《经济表》。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">阶级与部门</span>：生产阶级（农业）/ 土地所有者 / 不生产阶级（工商）。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>土地产出&gt;投入<span class="ar">→</span>产生<span class="k">纯产品</span>（自然力的赠礼）<span class="ar">→</span>以地租形式归地主<span class="ar">→</span>支出购买农产品与工业品<span class="ar">→</span>货币回流农场<span class="ar">→</span>再生产。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">年度生产循环</span>。第一次把经济看成可重复的周期过程。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p><span class="k">循环均衡</span>：只要流通不被堵住，系统自行再生产；干预才是病源。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p><span class="k">自由放任</span>、谷物自由贸易、取消行会垄断、简化为单一土地税。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>纯产品、自然秩序、<span class="k">《经济表》</span>（人类第一张宏观循环流量图）、单一税。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>只有土地"生产"是错的：木匠把木头做成桌子，显然创造了新价值。错在把<span class="k">物质增量</span>当成了<span class="k">价值增量</span>。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>看不见工业与服务的增值。但它提出了一个真问题——"剩余从何而来"——这个问题后来被李嘉图、马克思、新古典依次接手。它最持久的遗产是那张《经济表》：投入产出表、资金流量表、GDP循环图、CGE模型，都是它的后代。</p></div>
+</section>
+
+<!-- 3 古典 -->
+<section class="school" id="p3" style="--ac:#1f5f7a">
+ <div class="s-head">
+  <div class="s-num">03</div>
+  <div>
+   <h2>古典政治经济学</h2>
+   <div class="en">CLASSICAL POLITICAL ECONOMY · 1776–1870s</div>
+   <div class="who">亚当·斯密、李嘉图、马尔萨斯、萨伊、J.S.穆勒</div>
+   <div class="s-q"><b>核心提问</b>分工、增长与分配，遵循什么规律？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>每人只为自己的利益打算，却被<em>一只看不见的手</em>引导到公众之善；长期里，产出由生产能力决定，需求不会短缺——<em>供给会创造它自己的需求</em>。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p>自利，但受<span class="k">同情心与正义规则</span>约束（斯密先写《道德情操论》）。不是霍布斯的狼。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">一台自我调节的机器</span>：价格像蒸汽机的调速器，偏离会被竞争拉回。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">阶级（收入三分）</span>与长期趋势；不研究单个消费者的心理。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>分工提高生产率<span class="ar">→</span>产出超过必要消费<span class="ar">→</span>剩余被储蓄<span class="ar">→</span>资本积累<span class="ar">→</span>雇用更多劳动<span class="ar">→</span>市场扩大<span class="ar">→</span>更细的分工（正反馈）。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">长期</span>：关注增长与分配的趋势，视短期波动为扰动。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p>竞争使利润率平均化，工资趋向<span class="k">生存水平</span>（马尔萨斯），地租被边际土地决定（李嘉图）。萨伊定律：普遍过剩不可能。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p><span class="k">守夜人国家</span>：国防、司法、公共设施；自由贸易（比较优势）；健全财政。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>看不见的手、绝对与<span class="k">比较优势</span>、劳动价值、萨伊定律、马尔萨斯陷阱、静止状态。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>解释不了<span class="k">持久的非自愿失业</span>。萨伊定律在1930年代大萧条前失灵："供给创造需求"被现实直接否证。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>把需求侧藏了起来，因此无法解释经济长期停在"机器闲着、人饿着"的状态——这个盲区正是凯恩斯的出生地。另外，斯密常被误读为"贪婪即美德"：他从未这么说，市场在他那里只在正义的法律框架内才成立。</p></div>
+</section>
+
+<!-- 4 马克思 -->
+<section class="school" id="p4" style="--ac:#a63d40">
+ <div class="s-head">
+  <div class="s-num">04</div>
+  <div>
+   <h2>马克思主义政治经济学</h2>
+   <div class="en">MARXIAN POLITICAL ECONOMY · 1867–</div>
+   <div class="who">马克思、恩格斯 | 后继：列宁、卢森堡、巴兰与斯威齐、皮凯蒂（经验版）</div>
+   <div class="s-q"><b>核心提问</b>增长的果实归谁？危机是意外还是必然？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>市场交换的表面是<em>等价交换</em>，深层是<em>剩余占有</em>：工人创造的价值大于他拿到的工资，差额即利润的来源。危机不是系统的故障，而是系统的工作方式。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p>人是<span class="k">社会关系的总和</span>：阶级地位塑造意识与行为，没有抽象的"经济人"。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">一台榨取机 + 一颗定时炸弹</span>：积累在扩张，矛盾也在扩张，冲突内生于结构。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">生产关系与阶级</span>：资本家 / 工人 / 地主，按对生产资料的占有关系划分。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>工资购买"劳动力"<span class="ar">→</span>劳动创造的价值&gt;工资<span class="ar">→</span><span class="k">剩余价值</span>被占有<span class="ar">→</span>再投入机器（积累）<span class="ar">→</span>资本有机构成提高<span class="ar">→</span>产业后备军扩大、工资受压<span class="ar">→</span>两极分化 + 实现困难<span class="ar">→</span>危机。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">历史长周期</span>：以生产方式的更替（封建→资本→…）为刻度。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p>不存在稳定均衡，只有<span class="k">矛盾运动</span>：生产力与生产关系的张力推动制度更替；危机是周期性强制校正。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p>生产资料<span class="k">社会化</span>，消灭雇佣劳动中的剥削关系；缩短工作日、提高工资份额是过渡性改良。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>剩余价值、劳动力与劳动的区分、<span class="k">异化</span>、商品拜物教、资本有机构成、产业后备军、r&gt;g。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>劳动价值论难以处理<span class="k">技术、风险与时间的定价</span>；"利润率必然下降"与"消费不足危机"的预言在长期数据中未获稳定支持。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>低估了竞争、创新与制度改良的吸收能力——20世纪福利国家与工会把许多最尖锐的冲突制度化消化了。但它留下的诊断力仍在：2008年后《资本论》销量翻倍，"谁承担风险、谁获得收益"这个问题从未过时。</p></div>
+</section>
+
+<!-- 5 新古典 -->
+<section class="school" id="p5" style="--ac:#2b5d8c">
+ <div class="s-head">
+  <div class="s-num">05</div>
+  <div>
+   <h2>新古典经济学（边际革命）</h2>
+   <div class="en">NEOCLASSICAL ECONOMICS · 1871–</div>
+   <div class="who">杰文斯、门格尔、瓦尔拉斯（1871年前后各自独立）| 马歇尔（综合）、克拉克、帕累托、庇古</div>
+   <div class="s-q"><b>核心提问</b>稀缺资源如何被配置到最需要的地方？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>价值不在物里，也不在过去耗费的劳动里，而在<em>最后一单位的边际评价</em>上；价格是一把剪刀，把"愿意买"和"愿意卖"剪在同一个点上。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p><span class="k">理性经济人</span>：偏好稳定、信息给定，在约束下最大化效用（消费者）或利润（厂商）。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">一台可求解的最优化机器</span>：稀缺 + 偏好 + 技术 → 唯一的均衡解。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">个人与企业</span>，再加"代表性主体"；总量由微观加总而来。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>边际效用递减<span class="ar">→</span>需求曲线向下；边际成本递增<span class="ar">→</span>供给曲线向上；<span class="ar">→</span>交点决定价格与数量<span class="ar">→</span>价格变动引导资源在部门间流动<span class="ar">→</span>直至各用途边际收益相等。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">静态比较</span>：短期/长期均衡的比较静态分析，时间只以"调整期"的形式出现。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p><span class="k">瓦尔拉斯一般均衡</span>：所有市场同时出清；福利第一定理——竞争均衡即<span class="k">帕累托最优</span>。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p>让价格起作用。只在<span class="k">市场失灵</span>处干预：外部性（庇古税）、垄断、公共品、信息问题。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>边际效用、等边际原则、<span class="k">弹性</span>、消费者剩余、机会成本、帕累托改进、外部性。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>前提极苛刻：无外部性、无垄断、<span class="k">信息完全、交易成本为零</span>、主体理性。任一不成立，均衡解即失去规范含义。帕累托最优不保证公平。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>把"制度"和"信息"当成了背景板，把"过程"压缩成了"结果"——它能告诉你均衡在哪，却说不清经济怎样走到那里。后来科斯（交易成本）、阿克洛夫（信息）、卡尼曼（理性）分别在这三处各切开一刀。</p></div>
+</section>
+
+<!-- 6 奥地利 -->
+<section class="school" id="p6" style="--ac:#7a4a86">
+ <div class="s-head">
+  <div class="s-num">06</div>
+  <div>
+   <h2>奥地利学派</h2>
+   <div class="en">AUSTRIAN SCHOOL · 1871–</div>
+   <div class="who">门格尔、庞巴维克、米塞斯、哈耶克、柯兹纳、拉赫曼</div>
+   <div class="s-q"><b>核心提问</b>无人全知的情况下，千万人的计划如何被协调？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>市场不是一处<em>均衡状态</em>，而是一场<em>持续的发现过程</em>：价格把散落在千万人手中的碎片知识压缩成一个数，让互不认识的人协同行动。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p><span class="k">有目的的行动人</span>：主观价值、时间偏好，且面对的是<span class="k">根本不确定性</span>（不可计算的概率）。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">一张无中心的网络 / 一场持续的探索</span>；均衡只是用来参照的"均匀轮转"假想。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">个体行动与企业家警觉</span>；拒绝总量与宏观加总（方法论个人主义）。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>时间偏好决定利率<span class="ar">→</span>利率指导<span class="k">迂回生产</span>的长度<span class="ar">→</span>企业家发现被忽略的价差<span class="ar">→</span>套利使资源从低价值用途流向高价值用途<span class="ar">→</span>体系趋向协调（但永不到达）。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">跨期结构</span>：资本不是一笔钱，而是一套有<span class="k">时间形状</span>的生产结构。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p>否认"均衡"是真实状态；真实世界永在失衡与被发现之间。危机来自<span class="k">利率被人为压低</span>造成的不当投资。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p>反计划、反通胀、<span class="k">健全货币</span>、允许衰退清算；让价格自由传递信息。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>主观价值、时间偏好、迂回生产、<span class="k">知识问题</span>、企业家发现、商业周期、经济计算不可能。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>拒绝计量检验，难以给出可证伪的短期预测；对<span class="k">天然垄断与公共品</span>的处理薄弱；"衰退即治疗"在政治上几乎不可执行。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>过度信任自发秩序的收敛速度，对"协调失灵"（人人等待他人先动）估计不足。但哈耶克1945年那篇《知识在社会中的运用》至今是对计划经济最有力的反驳，也是理解价格机制为何不能被替代的第一文献。</p></div>
+</section>
+
+<!-- 7 制度 -->
+<section class="school" id="p7" style="--ac:#3d7a6b">
+ <div class="s-head">
+  <div class="s-num">07</div>
+  <div>
+   <h2>制度经济学（旧制度 → 新制度）</h2>
+   <div class="en">INSTITUTIONAL &amp; NEW INSTITUTIONAL ECONOMICS · 1900–</div>
+   <div class="who">凡勃伦、康芒斯、米切尔 | 科斯、诺斯、威廉姆森、张五常、奥斯特罗姆</div>
+   <div class="s-q"><b>核心提问</b>为什么有的国家富、有的穷？为什么会有企业？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>人是被<em>规则</em>塑造的，而规则有<em>摩擦成本</em>：交易成本大于零，于是"产权归谁、合约怎么签、组织怎么设"决定了资源配置的结果；历史一旦选错，会被锁死。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p><span class="k">有限理性 + 机会主义</span>；同时人是<span class="k">习惯与文化的产物</span>（旧制度派），不只有计算。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">游戏规则 + 摩擦力</span>：市场像一块有摩擦的地面，制度是润滑剂与轨道。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">交易</span>（康芒斯）与<span class="k">合约 / 治理结构</span>（威廉姆森）；比较制度而非比较价格。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>交易成本&gt;0<span class="ar">→</span>产权界定方式决定激励<span class="ar">→</span>决定专用性投资与分工深度<span class="ar">→</span>决定增长；制度分<span class="k">包容性</span>与<span class="k">攫取性</span>两类<span class="ar">→</span>长期增长差异。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">长期演化</span>：以数十至数百年为单位，考察制度变迁与路径依赖。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p><span class="k">多重均衡 + 路径依赖</span>：协调效应、学习效应与既得利益使次优制度自我强化，未必被淘汰。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p><span class="k">界定产权、降低交易费用、设计激励相容的合约</span>；渐进改革、试点推广，尊重切换成本。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>交易成本、<span class="k">科斯定理</span>、产权、纵向一体化、路径依赖、制度矩阵、炫耀性消费、公地治理。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>科斯定理依赖<span class="k">零交易成本与可谈判</span>，现实中常不成立；"制度决定论"难以解释<span class="k">制度相同而绩效不同</span>（文化、地理、偶然性）。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>容易滑向"制度万能论"，忽视技术冲击、外部环境与个体能动性；也难以给出"从坏制度到好制度"的操作路径（诺斯晚年自己承认这一点）。但它成功解释了新古典解释不了的最大问题：国富国穷。</p></div>
+</section>
+
+<!-- 8 熊彼特/演化 -->
+<section class="school" id="p8" style="--ac:#b5651d">
+ <div class="s-head">
+  <div class="s-num">08</div>
+  <div>
+   <h2>熊彼特 / 演化经济学</h2>
+   <div class="en">SCHUMPETERIAN &amp; EVOLUTIONARY ECONOMICS · 1911–</div>
+   <div class="who">熊彼特 | 后继：纳尔逊与温特、弗里曼、佩蕾丝、阿吉翁（新熊彼特增长）</div>
+   <div class="s-q"><b>核心提问</b>增长为什么是"跳变"的，而不是平滑的？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>资本主义的本质不是价格竞争，而是<em>创造性破坏</em>——新组合不断从内部颠覆旧结构。增长不是资本堆积出来的，是<em>创新</em>一波一波推出来的。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p>多数人循规蹈矩（<span class="k">惯例</span>），少数<span class="k">企业家</span>有打破常规的意志与想象力。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">生态系统 / 生物演化</span>：变异—选择—保留；企业有惯例（基因），市场是选择环境。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">创新、企业惯例与技术—制度范式</span>，而非代表性主体。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>企业家引入<span class="k">新组合</span>（新产品/新方法/新市场/新原料/新组织）<span class="ar">→</span>获得暂时垄断利润<span class="ar">→</span>模仿者涌入<span class="ar">→</span>利润被竞争侵蚀<span class="ar">→</span>旧产业被摧毁、资源被释放<span class="ar">→</span>下一轮创新。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">长波（康德拉季耶夫50—60年）</span>与代际技术更替；关注"质变"而非微调。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p>明确<span class="k">反均衡</span>：均衡是演化暂时的停顿。发展是"从内部自行发生的变化"，循环流转只是无发展的状态。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p>保护<span class="k">竞争过程</span>而非竞争者；竞争政策、知识产权、研发补贴、宽容失败与资本退出机制。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>创造性破坏、企业家精神、创新租金、长波、技术范式、惯例与搜寻、<span class="k">在位者惰性</span>。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>难以形式化与短期预测；"创新必然带来增长"忽略了<span class="k">创新的方向</span>可能是寻租、金融工程或破坏性的。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>对"破坏"的代价估计偏乐观——旧产业工人、旧工业城市的衰落是真实痛苦，而"创造性"与"破坏性"在空间和时间上并不对称（硅谷繁荣，铁锈带衰败）。但它唯一正确地把<span class="k">技术变迁</span>放进了增长理论的中心，这是新古典增长模型长期缺失的一块。</p></div>
+</section>
+
+<!-- 9 凯恩斯 -->
+<section class="school" id="p9" style="--ac:#c07a1e">
+ <div class="s-head">
+  <div class="s-num">09</div>
+  <div>
+   <h2>凯恩斯主义（含新古典综合 / 新凯恩斯）</h2>
+   <div class="en">KEYNESIAN ECONOMICS · 1936–</div>
+   <div class="who">凯恩斯 | 综合：希克斯（IS-LM）、萨缪尔森、托宾 | 新凯恩斯：曼昆、斯蒂格利茨、阿克洛夫、耶伦</div>
+   <div class="s-q"><b>核心提问</b>为什么会有持久的非自愿失业？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>短期里，产出由<em>有效需求</em>决定，而不是由产能决定；工资和价格是黏的，所以市场不会自动回到充分就业——<em>它可以长期停在失业上</em>。而"在长期，我们都死了"。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p>人在<span class="k">根本不确定性</span>下决策，投资由<span class="k">动物精神</span>驱动，而非精确计算期望值。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">一台会熄火的发动机</span>：产能是引擎，需求是点火；熄火时需要外力启动。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">总量</span>：消费、投资、政府支出、净出口四部门；宏观不能简单由微观加总。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>支出减少<span class="ar">→</span>收入减少<span class="ar">→</span>支出再减少（<span class="k">乘数螺旋</span>）<span class="ar">→</span>企业裁员<span class="ar">→</span>收入再降；因工资价格<span class="k">刚性</span>，调整的落在<span class="ar">数量</span>上——失业，而非降价。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">短期</span>。凯恩斯承认长期市场会调整，但强调政策不能等。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p>存在<span class="k">失业均衡</span>（非充分就业均衡）：经济可稳定在低于潜在产出的水平上。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p><span class="k">逆周期需求管理</span>：衰退时扩大财政支出、减税、降息；扩张时反向。自动稳定器优于临时决策。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>有效需求、<span class="k">乘数</span>、边际消费倾向、流动性偏好与<span class="k">流动性陷阱</span>、动物精神、刚性（菜单成本/效率工资）、IS-LM / AD-AS。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>需求刺激会遇到<span class="k">挤出效应</span>与债务上限；若冲击来自供给侧（能源涨价、疫情断链），刺激只会推高通胀。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>过度聚焦需求侧，对长期供给能力（技术、制度、人口）关注不足；财政政策有识别与执行时滞，等钱花出去时衰退可能已过去。三层演化值得分清：凯恩斯原始版（不确定性+刚性）→ 新古典综合（IS-LM拼合微观均衡）→ 新凯恩斯（为刚性补上微观基础）。</p></div>
+</section>
+
+<!-- 10 货币主义/芝加哥 -->
+<section class="school" id="p10" style="--ac:#4a5fa8">
+ <div class="s-head">
+  <div class="s-num">10</div>
+  <div>
+   <h2>货币主义 / 芝加哥学派</h2>
+   <div class="en">MONETARISM &amp; CHICAGO SCHOOL · 1950s–</div>
+   <div class="who">弗里德曼、施瓦茨、斯蒂格勒、贝克尔、波斯纳 | 供给学派：拉弗、蒙代尔</div>
+   <div class="s-q"><b>核心提问</b>通胀从何而来？被管的"失灵"真是失灵吗？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>通货膨胀无论何时何地都是一种<em>货币现象</em>；而许多被称作"市场失灵"的现象，其实是<em>价格被管住了</em>或<em>信息其实有效</em>——把价格放开，市场多半能自己解决。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p>理性且适应能力极强：贝克尔把理性选择推广到<em>家庭、犯罪、歧视、教育</em>等非市场领域。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">一口水池</span>：货币是水，产出是池子；水加多了只会漫出来（涨价），不会把池子变大。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">货币总量与价格机制</span>；强调实证检验（"实证经济学方法论"）。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>货币超发<span class="ar">→</span>支出增加<span class="ar">→</span>短期产出与就业上升（错觉）<span class="ar">→</span>预期调整、工资物价跟涨<span class="ar">→</span>产出回到<span class="k">自然率</span><span class="ar">→</span>只剩更高的通胀。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">长期为主</span>：短期扰动承认存在，但认为不可靠且不应被政策利用。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p>市场<span class="k">连续出清</span>，失业主要是自愿或结构性的；长期<span class="k">货币中性</span>，菲利普斯曲线长期垂直。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p><span class="k">按规则而非相机抉择</span>：货币供给稳定增长、央行独立、放松管制、低边际税率、用券代补。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>MV=PY、自然率假说、附加预期的菲利普斯曲线、<span class="k">永久收入假说</span>、人力资本、规制俘获、拉弗曲线。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>货币流通速度并不稳定（2008年后货币基数暴增而通胀未起）；<span class="k">零利率下限</span>时货币政策失效；对金融摩擦与信贷渠道估计不足。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>把"政府失灵"看得比"市场失灵"更重，因此在2008年金融危机前的放松监管浪潮中负有思想责任；对金融体系的内生不稳定（明斯基）认识不足。但它把"通胀是货币现象"与"预期重要"钉进了所有政策制定者的脑子里，这是不可逆的贡献。</p></div>
+</section>
+
+<!-- 11 新古典宏观 -->
+<section class="school" id="p11" style="--ac:#0e7490">
+ <div class="s-head">
+  <div class="s-num">11</div>
+  <div>
+   <h2>新古典宏观（理性预期 / 真实经济周期）</h2>
+   <div class="en">NEW CLASSICAL MACROECONOMICS · 1970s–</div>
+   <div class="who">卢卡斯、萨金特、巴罗、基德兰德与普雷斯科特（RBC）</div>
+   <div class="s-q"><b>核心提问</b>被预期到的政策，还算政策吗？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>人会<em>理性预期</em>：一旦政策规则改变，人的行为规则也跟着变。所以系统性的需求管理只改变通胀，不改变失业——<em>能被预测的政策，就会被抵消</em>。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p><span class="k">理性预期</span>：使用全部可得信息，不犯系统性错误；跨期最优化的终身决策者。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">一个会看剧本的舞台</span>：演员（公众）会提前读到政策剧本并改台词，导演的意图遂落空。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">有微观基础的动态一般均衡（DSGE）</span>；拒绝无微观基础的宏观计量。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>冲击（<span class="k">技术/偏好/政策规则</span>）<span class="ar">→</span>理性主体跨期重排劳动与消费<span class="ar">→</span>产出与就业变动（多数是<span class="k">最优反应</span>，不是失调）<span class="ar">→</span>只有<span class="k">未预期到</span>的货币变动才短暂影响真实变量。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">跨期最优</span>：把宏观波动理解为当代人对一生资源的重新安排。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p><span class="k">市场连续出清</span>；波动可以是<span class="k">均衡现象</span>（RBC：失业是"选择休假"，是对技术冲击的最优反应）。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p><span class="k">规则优于相机抉择</span>：央行独立、通胀目标制、时间一致性承诺、减少政策随意性。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>理性预期、<span class="k">卢卡斯批判</span>、时间不一致性、自然率、真实经济周期、动态一般均衡。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>把大萧条和2008年解释为"人们自愿休假/技术退步"，说服力不足；<span class="k">卢卡斯批判</span>本身很强，但它提出的替代模型（DSGE）在2008年预测失灵。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>理性预期假设过强，忽略了<span class="k">信息获取成本、惯性、名义合约与社会传染</span>。但它留下了两条永久性的方法论遗产：①卢卡斯批判——用历史数据估出的关系在政策改变后会失效；②时间不一致性——承诺必须被制度化才可信（央行独立、通胀目标制即由此而来）。</p></div>
+</section>
+
+<!-- 12 公共选择 -->
+<section class="school" id="p12" style="--ac:#6b7280">
+ <div class="s-head">
+  <div class="s-num">12</div>
+  <div>
+   <h2>公共选择学派</h2>
+   <div class="en">PUBLIC CHOICE THEORY · 1960s–</div>
+   <div class="who">布坎南、塔洛克、奥尔森、尼斯坎南、奥斯特罗姆</div>
+   <div class="s-q"><b>核心提问</b>如果市场会失灵，政府就一定会做好吗？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>把人换成场景，人性不变：政客要选票、官僚要预算、利益集团要租金。所以<em>政府失灵</em>不是意外而是常态——真正该比较的是<em>两种失灵哪个更贵</em>，以及<em>规则怎么设计</em>。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p><span class="k">同一套自利人</span>进入政治市场：方法论上坚持"人不因换场就变好"。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">另一个市场</span>：政治是选票与政策的交换场所，同样有供需与均衡。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">集体决策规则与利益集团</span>；关注"规则层面的选择"高于"规则内的选择"。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>收益集中、成本分散<span class="ar">→</span>小集团组织成本低、大集团搭便车（<span class="k">奥尔森</span>）<span class="ar">→</span>特殊利益俘获政策<span class="ar">→</span>寻租与<span class="k">预算最大化</span>（尼斯坎南）<span class="ar">→</span>政府扩张超出效率边界；多数决还可导致<span class="k">投票循环</span>。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">规则的时间尺度</span>：宪政层面的长期契约（布坎南关心"立宪选择"）。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p>政治均衡常常<span class="k">稳定地低效</span>；不存在仁慈的社会计划者，"公共利益"需由规则生成。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p><span class="k">立宪层面的规则约束</span>：财政宪法、平衡预算要求、支出上限、分权与可退出机制、阳光法案。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>寻租、<span class="k">政府失灵</span>、理性无知、投票悖论（阿罗不可能）、集体行动的逻辑、官僚预算最大化、财政联邦制。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>低估了<span class="k">制度与规范的内化</span>——现实中公务员、法官、医生并非纯自利；也难以解释为何大量政府干预（公共卫生、基础教育）确实提升了福利。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>容易滑向"凡是政府都坏"的立场，而布坎南本人强调的是<span class="k">比较制度分析</span>：不是"要不要政府"，而是"哪种规则下政府更接近公益"。奥斯特罗姆则用大量实证证明：在特定条件下，社群能自治公地，无需"利维坦"也无需私有化——这是对公共选择的必要修正。</p></div>
+</section>
+
+<!-- 13 行为信息 -->
+<section class="school" id="p13" style="--ac:#b04a72">
+ <div class="s-head">
+  <div class="s-num">13</div>
+  <div>
+   <h2>行为经济学与信息经济学</h2>
+   <div class="en">BEHAVIORAL &amp; INFORMATION ECONOMICS · 1970s–</div>
+   <div class="who">卡尼曼与特沃斯基、塞勒、阿克洛夫、斯彭斯、斯蒂格利茨、迪弗洛与班纳吉</div>
+   <div class="s-q"><b>核心提问</b>真的人是怎么决策的？信息不均时市场会怎样？</div>
+  </div>
+ </div>
+ <div class="mindbar"><span>心智模型</span><b>人不是理性的计算器，也不是 selfish 的怪物——人是<em>有限理性、有限自利、有限意志力</em>的。偏误虽真实，却是<em>系统性、可预测</em>的，因此可以被<em>设计</em>：改默认项、改呈现方式，不强迫也能改善结果。</b></div>
+ <div class="g9">
+  <div class="g"><span class="gi">01</span><b>人性假设</b><p><span class="k">塞勒"三有限"</span>：有限理性（启发式与偏误）、有限自利（公平与互惠）、有限意志力（拖延与成瘾）。</p></div>
+  <div class="g"><span class="gi">02</span><b>世界隐喻</b><p><span class="k">两个系统 + 一片雾</span>：快思与慢想并存；同时买卖双方隔着一层信息迷雾。</p></div>
+  <div class="g"><span class="gi">03</span><b>分析单位</b><p><span class="k">决策情境与信息结构</span>；实验（实验室 + 田野 RCT）是主要工具。</p></div>
+  <div class="g chain"><span class="gi">04</span><b>核心机制</b><p>【行为】参照点<span class="ar">→</span>损失厌恶/框架效应<span class="ar">→</span>选择反转；【信息】卖方知质量而买方不知<span class="ar">→</span>买方只出均价<span class="ar">→</span>好货退出（<span class="k">逆向选择</span>）<span class="ar">→</span>市场萎缩；对策：信号、筛选、声誉、担保。</p></div>
+  <div class="g"><span class="gi">05</span><b>时间视野</b><p><span class="k">即时决策 + 跨期偏误</span>：现时偏见使人不断推翻自己的长期计划。</p></div>
+  <div class="g"><span class="gi">06</span><b>均衡 / 动态观</b><p>可以存在<span class="k">偏误均衡</span>与<span class="k">柠檬市场崩溃</span>；套利有成本，错误未必被淘汰。</p></div>
+  <div class="g"><span class="gi">07</span><b>政策处方</b><p><span class="k">助推</span>（改默认项、改顺序、社会规范提示、简化流程）+ 强制披露 + 信号机制设计；保留选择自由。</p></div>
+  <div class="g"><span class="gi">08</span><b>关键概念</b><p>前景理论、损失厌恶、锚定、心理账户、禀赋效应、<span class="k">柠檬市场</span>、信号传递、道德风险、助推、RCT。</p></div>
+  <div class="g"><span class="gi">09</span><b>失效边界</b><p>偏误的<span class="k">外部有效性</span>存疑（实验室结论未必迁移到有经验的市场）；助推的效应量常被夸大；"谁来做设计者"本身的合法性难题。</p></div>
+ </div>
+ <div class="blind"><div class="t">盲 区</div><p>容易把每个现象都贴上偏误标签，而忽略了<span class="k">市场学习与制度替代</span>的作用——有经验的主体、有竞争的市场会自行纠正许多偏误。它真正的贡献不在"证明人不理性"，而在于把<span class="k">可预测的偏误</span>变成可操作的政策变量：自动加入养老金、器官捐献默认同意、简化申请流程，都是便宜且有效的改进。</p></div>
+</section>
+
+<div id="cmp">
+ <div class="sec-t"><h2>异同总表</h2><span class="en">COMPARISON MATRIX · 十三派 × 七个维度</span></div>
+ <div class="lead"><b>怎么看这张表：</b>横向读一行（一个维度），你会看到十三种答案；纵向读一列（一个流派），你会看到它的整套世界观是否自洽。请注意——<b>真正决定分歧的是前三行</b>（人性假设、价值来源、时间视野），后面的差异几乎都是它们推出来的。</div>
+ <table class="mx">
+  <tr>
+   <th style="width:112px">维度</th><th>①重商</th><th>②重农</th><th>③古典</th><th>④马克思</th><th>⑤新古典</th><th>⑥奥地利</th>
+   <th>⑦制度</th><th>⑧熊彼特</th><th>⑨凯恩斯</th><th>⑩货币/芝</th><th>⑪新古典宏观</th><th>⑫公共选择</th><th>⑬行为信息</th>
+  </tr>
+  <tr><td>人性假设</td>
+   <td>逐利、国家竞争</td><td>受自然法支配</td><td>自利＋同情心</td><td>阶级地位塑造</td><td>完全理性最大化</td><td>有目的行动人（主观）</td>
+   <td>有限理性＋习惯</td><td>惯例者＋少数企业家</td><td>不确定下的动物精神</td><td>理性可推广到一切领域</td><td>理性预期</td><td>自利人（含政治场）</td><td>三有限（理性/自利/意志）</td></tr>
+  <tr><td>价值·产出由什么定</td>
+   <td>金银存量</td><td>土地的纯产品</td><td>生产耗费的劳动</td><td>社会必要劳动时间</td><td>边际效用与稀缺</td><td>主观评价＋时间偏好</td>
+   <td>产权与交易成本结构</td><td>创新带来的新组合</td><td>短期由有效需求决定</td><td>长期由供给侧＋货币量</td><td>技术冲击＋跨期最优</td><td>政治交换的均衡</td><td>参照点、框架与信息</td></tr>
+  <tr><td>时间视野</td>
+   <td>即期存量</td><td>年度循环</td><td>长期增长</td><td>历史长周期</td><td>静态比较</td><td>跨期生产结构</td>
+   <td>数十年演化</td><td>50–60年长波</td><td><b>短期</b></td><td>长期</td><td>跨期最优</td><td>立宪尺度</td><td>即时＋跨期偏误</td></tr>
+  <tr><td>市场观</td>
+   <td>零和竞技场</td><td>自然秩序产物</td><td>自动调节</td><td>剥削与危机场所</td><td>价格出清装置</td><td><b>发现过程</b></td>
+   <td>由制度降低摩擦</td><td>创造性破坏的舞台</td><td>可停在失业均衡</td><td>基本连续出清</td><td>连续出清（波动即最优）</td><td>政治市场同样有均衡</td><td>会崩溃（柠檬）/ 被偏误扭曲</td></tr>
+  <tr><td>政府角色</td>
+   <td>强力干预外贸</td><td>只征税别插手</td><td>守夜人</td><td>消灭私有制</td><td>只矫正市场失灵</td><td>反干预、健全货币</td>
+   <td>界定产权、降费</td><td>保护竞争过程</td><td>逆周期需求管理</td><td>按规则、放松管制</td><td>承诺制度化（央行独立）</td><td><b>规则约束政府本身</b></td><td>助推与信息披露</td></tr>
+  <tr><td>危机根源</td>
+   <td>金银外流</td><td>流通受阻</td><td>外部冲击/政策失当</td><td><b>内生于积累机制</b></td><td>价格刚性＋外部冲击</td><td>信贷造成不当投资</td>
+   <td>制度僵化、交易成本升</td><td>旧范式耗尽、创新断档</td><td>需求不足＋信心崩塌</td><td>货币供给失序</td><td>政策扰动＋技术冲击</td><td>利益集团与寻租</td><td>羊群、叙事与信息断裂</td></tr>
+  <tr><td>方法论</td>
+   <td>账房经验归纳</td><td>有机体模型</td><td>抽象演绎＋阶级分析</td><td>历史唯物主义</td><td>边际与均衡数学</td><td>个人主义演绎（反计量）</td>
+   <td>比较制度与历史案例</td><td>演化模型＋历史长波</td><td>总量模型 IS-LM/AD-AS</td><td>货币实证＋价格理论</td><td>微观基础 DSGE＋计量</td><td>理性选择建模</td><td>实验与 RCT</td></tr>
+  <tr><td>一句话软肋</td>
+   <td>把货币当财富</td><td>只有土地"生产"</td><td>解释不了持久失业</td><td>难定价技术风险</td><td>假设太干净</td><td>不可检验</td>
+   <td>难给改革路径</td><td>难形式化与预测</td><td>忽视供给侧</td><td>忽视金融摩擦</td><td>预测失灵（2008）</td><td>低估规范内化</td><td>外部有效性存疑</td></tr>
+ </table>
+
+ <h3 style="margin:38px 0 4px;font-size:19px">四条"继承线"：新框架是怎么从旧框架里长出来的</h3>
+ <p style="font-size:14px;color:var(--muted);margin:0 0 12px">每一条线，都是一次"把某个假设从零改成正数"的手术。</p>
+ <div class="layerbox">
+  <div class="lrow"><div class="lv">手术一</div><div class="cnt">
+   <span class="pill" style="--ac:#3d7a6b">交易成本：0 → 正<i>科斯</i></span>
+   → 企业为何存在、产权为何重要、制度为何多样。新古典的"零摩擦世界"第一次被打破。
+  </div></div>
+  <div class="lrow"><div class="lv">手术二</div><div class="cnt">
+   <span class="pill" style="--ac:#b04a72">信息：完全 → 不对称<i>阿克洛夫·斯彭斯·斯蒂格利茨</i></span>
+   → 柠檬市场、信号传递、道德风险。"看不见的手"第一次被指明会抓空。
+  </div></div>
+  <div class="lrow"><div class="lv">手术三</div><div class="cnt">
+   <span class="pill" style="--ac:#b04a72">理性：完全 → 有限<i>卡尼曼·塞勒</i></span>
+   → 偏误成为可建模、可预测、可设计的对象；政策从"改价格"扩展到"改选择架构"。
+  </div></div>
+  <div class="lrow"><div class="lv">手术四</div><div class="cnt">
+   <span class="pill" style="--ac:#0e7490">预期：外生 → 内生<i>卢卡斯</i></span>
+   → 政策一变，人的行为方程就变；用历史数据估出的关系在政策变动后失效（卢卡斯批判）。
+  </div></div>
+ </div>
+</div>
+
+<div id="map">
+ <div class="sec-t"><h2>框架坐标</h2><span class="en">POSITION MAP · 两个轴，看清亲疏</span></div>
+ <div class="lead">把所有流派放进同一个平面，亲疏关系一眼可见。<b>横轴</b>：相信市场自发协调 ←→ 认为必须靠制度设计与干预；<b>纵轴</b>：以个体理性/主观选择为基础 ←→ 以系统结构、阶级与历史决定为基础。<br>注意右上角与左下角的两大"阵营"，以及中间那片拥挤的"折中地带"——<b>现代政策实践几乎都发生在中间</b>。</div>
+ <div class="axis-box">
+  <div class="plot">
+   <div class="ax y">↑ 以个体理性 / 主观选择为基础</div>
+   <div class="ax x">→ 越靠右：越强调制度设计与干预</div>
+   <div class="ax y2">↓ 以系统结构 / 阶级历史为基础</div>
+   <div class="ax x2">← 越靠左：越相信自发协调</div>
+   <div class="pt" style="--ac:#7a4a86;left:8%;top:15%">⑥奥地利</div>
+   <div class="pt" style="--ac:#0e7490;left:14%;top:45%">⑪新古典宏观</div>
+   <div class="pt" style="--ac:#4a5fa8;left:19%;top:29%">⑩货币/芝加哥</div>
+   <div class="pt" style="--ac:#2b5d8c;left:31%;top:20%">⑤新古典</div>
+   <div class="pt" style="--ac:#5f7a4a;left:21%;top:72%">②重农</div>
+   <div class="pt" style="--ac:#1f5f7a;left:31%;top:56%">③古典</div>
+   <div class="pt" style="--ac:#b5651d;left:47%;top:46%">⑧熊彼特</div>
+   <div class="pt" style="--ac:#6b7280;left:56%;top:26%">⑫公共选择</div>
+   <div class="pt" style="--ac:#3d7a6b;left:61%;top:63%">⑦制度</div>
+   <div class="pt" style="--ac:#b04a72;left:69%;top:40%">⑬行为信息</div>
+   <div class="pt" style="--ac:#c07a1e;left:79%;top:53%">⑨凯恩斯</div>
+   <div class="pt" style="--ac:#8a5a3b;left:87%;top:76%">①重商</div>
+   <div class="pt" style="--ac:#a63d40;left:84%;top:90%">④马克思</div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin:34px 0 0">
+   <b>读图提示：</b>左下角（奥地利、芝加哥、新古典宏观、新古典）构成"自发秩序阵营"，共享个体主义方法论；右侧（凯恩斯、马克思、重商）构成"干预与结构阵营"。
+   <b>行为信息学派的位置很特殊</b>——它承认个体偏误（偏左下），却主张由设计者来解决（偏右上），因此是现代"温和干预主义"的思想支点。
+   <b>公共选择更特殊</b>：它用个体理性（上）论证规则设计（右），是"用市场的逻辑改造政府"。
+  </p>
+ </div>
+</div>
+
+<div id="use">
+ <div class="sec-t"><h2>调用指南</h2><span class="en">WHICH FRAMEWORK · 遇到什么问题，拿起哪副眼镜</span></div>
+ <div class="lead"><b>成熟的分析者不是某一派的信徒，而是知道在什么情境下借用哪一派的框架。</b>下面十二个真实场景，对应最该先拿出来的那一副眼镜——以及在什么条件下要换掉它。</div>
+ <div class="dec">
+  <div class="d" style="--ac:#2b5d8c"><h4>菜价涨了、网约车加价</h4><div class="sit">场景：某个具体商品的价格与数量变化</div><p>先用<b>新古典</b>：供需剪刀 + 弹性。先问需求弹性还是供给弹性，再判断"贵"来自稀缺还是垄断。</p><div class="pk">换眼镜：若涉及污染、公共品、信息不对称 → 引入外部性与信息框架。</div></div>
+  <div class="d" style="--ac:#b04a72"><h4>二手车、保险、网贷市场</h4><div class="sit">场景：买卖双方知道的"不一样多"</div><p>用<b>信息经济学</b>：先找信息差在哪一侧，判断是逆向选择（签约前）还是道德风险（签约后），再设计方案：信号、担保、披露、免赔额。</p><div class="pk">换眼镜：若问题是平台规则本身 → 引入制度与合约设计。</div></div>
+  <div class="d" style="--ac:#c07a1e"><h4>失业率飙升、工厂闲置</h4><div class="sit">场景：整体需求塌陷，物价不涨甚至下跌</div><p>用<b>凯恩斯</b>：判断是需求冲击还是供给冲击；若是需求，看乘数大小、传导链条与政策时滞。</p><div class="pk">换眼镜：若冲击来自能源/断链 → 这是供给侧问题，刺激只会推高通胀。</div></div>
+  <div class="d" style="--ac:#4a5fa8"><h4>物价全面上涨</h4><div class="sit">场景：普遍而持续的涨价</div><p>用<b>货币主义</b>：先看货币供给与通胀预期；再用<b>新古典宏观</b>检查"通胀预期是否被锚定"。</p><div class="pk">换眼镜：若涨价的只是个别商品（芯片、房租）→ 回到供需与弹性，别谈货币。</div></div>
+  <div class="d" style="--ac:#b5651d"><h4>一个行业被新技术颠覆</h4><div class="sit">场景：数码相机杀死胶卷、电动车冲击燃油车</div><p>用<b>熊彼特</b>：识别是"新组合"还是成本竞争；看在位者惰性、创新租金与扩散曲线。</p><div class="pk">换眼镜：若关注被淘汰地区的工人 → 需要凯恩斯式的转移与再培训设计。</div></div>
+  <div class="d" style="--ac:#3d7a6b"><h4>两个国家为何贫富悬殊</h4><div class="sit">场景：长期发展差距、改革设计</div><p>用<b>制度经济学</b>：看产权、交易成本、包容性/攫取性制度、路径依赖；不要先怪文化或地理。</p><div class="pk">换眼镜：若制度相似而绩效不同 → 补上技术范式与外部环境（熊彼特 + 地理）。</div></div>
+  <div class="d" style="--ac:#7a4a86"><h4>价格管制、限购、配给</h4><div class="sit">场景：政府要"管住"某个价格或数量</div><p>用<b>奥地利 + 芝加哥</b>：先问价格信号被捂住后，替代信号会如何变形（排队、黑市、搭售、假离婚）。</p><div class="pk">换眼镜：若市场确实无供给弹性（灾害期药品）→ 管制有正当性，需配套分配机制。</div></div>
+  <div class="d" style="--ac:#b04a72"><h4>政策推不动、好产品没人用</h4><div class="sit">场景：补贴发了但没人申请、养老金没人参保</div><p>用<b>行为经济学</b>：查摩擦力——默认项、表单复杂度、损失厌恶、现时偏见；用助推与简化流程解决。</p><div class="pk">换眼镜：若本质是激励不足（钱太少/不合算）→ 助推无效，必须改价格与收益。</div></div>
+  <div class="d" style="--ac:#a63d40"><h4>利润暴涨而工资停滞</h4><div class="sit">场景：分配问题、劳资谈判、平台抽成</div><p>用<b>马克思 + 制度</b>：看议价权、生产资料归属、剩余归谁；再查制度是否保护了某一方的谈判地位。</p><div class="pk">换眼镜：若行业竞争激烈、利润来自创新 → 用熊彼特的创新租金解释，而非剥削。</div></div>
+  <div class="d" style="--ac:#6b7280"><h4>补贴养出僵尸企业、监管被俘获</h4><div class="sit">场景：政策执行走样、被利益集团攫取</div><p>用<b>公共选择</b>：识别谁集中受益、谁分散承担成本；看寻租链条与官僚预算动机。</p><div class="pk">换眼镜：若问题是能力不足而非动机不良 → 转向组织与信息设计，而非怀疑动机。</div></div>
+  <div class="d" style="--ac:#1f5f7a"><h4>要不要开放贸易 / 做产业补贴</h4><div class="sit">场景：贸易与产业政策之争</div><p>先用<b>古典</b>（比较优势）算正和收益，再用<b>重商/李斯特</b>的幼稚产业论检查保护期与退出机制。</p><div class="pk">换眼镜：若涉及战略安全与技术主权 → 正和逻辑要让位于安全逻辑，但须明确代价。</div></div>
+  <div class="d" style="--ac:#8a5a3b"><h4>产业链外移、顺差逆差争议</h4><div class="sit">场景：国际收支与产业链安全</div><p>先用<b>休谟</b>的价格—铸币机制判断顺差能否持久，再用<b>制度</b>框架看产业生态；警惕零和叙事。</p><div class="pk">换眼镜：若涉及卡脖子技术 → 重商式安全逻辑成立，但要计算自给的真实成本。</div></div>
+ </div>
+</div>
+
+<div class="sec-t"><h2>收束</h2><span class="en">CLOSING · 三条使用纪律</span></div>
+<div class="lead" style="border-left-color:#1f5f7a"><b>纪律一 · 先问这一派在回答什么问题。</b>框架是对特定难题的应答装置。离开问题背框架，等于把地图当地形：凯恩斯的眼镜专为"需求塌陷"打磨，拿去看通胀就会开错药。</div>
+<div class="lead" style="border-left-color:#3d7a6b"><b>纪律二 · 争论之前先摆假设。</b>两派结论相反，九成是假设不同——市场出不出清、人理不理性、交易成本是否为零、信息对不对称、时间尺度多长。把这五个开关摆到桌面，争论立刻收敛。</div>
+<div class="lead" style="border-left-color:#b04a72"><b>纪律三 · 每个框架都要配一句"它解释不了什么"。</b>本图谱为每个流派设置了"失效边界"一格，正是为此。能说出自己工具的盲区，才算真正掌握了它。</div>
+<div class="lead" style="border-left-color:var(--gold)">
+ 最后一句，写给要上考场或进职场的各位：<br>
+ <b style="font-size:15.5px">"经济学的历史不是真理取代谬误的历史，而是人类的自我理解不断加深的历史。你的任务不是选一个流派站队，而是学会在恰当的场合，戴上恰当的那一副眼镜。"</b>
+</div>
+</div><!-- /wrap -->
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <h3>本图谱的用法</h3>
+    <p>① 拿到一个经济现象，先判断它属于哪一层（单个价格 / 总量波动 / 长期制度 / 人的行为），再取对应框架；
+    ② 用"九宫格"逐格自问：我现在的判断，依赖了哪一格里的假设？
+    ③ 最后一定检查"失效边界"——如果一个解释在你看来没有盲区，通常是你还没找到它的盲区。</p>
+   </div>
+   <div>
+    <h3>九格速记</h3>
+    <ul>
+     <li>人性假设 · 世界隐喻 · 分析单位</li>
+     <li>核心机制 · 时间视野 · 均衡观</li>
+     <li>政策处方 · 关键概念 · 失效边界</li>
+    </ul>
+    <p style="margin-top:12px;font-size:13.5px">前六格决定"它怎么看"，后三格决定"它怎么做、在哪里栽"。</p>
+   </div>
+   <div>
+    <h3>自检六问</h3>
+    <ul>
+     <li>水为什么便宜、钻石为什么贵？</li>
+     <li>为什么丰收了农民反而吃亏？</li>
+     <li>为什么会有"倒牛奶"与失业并存？</li>
+     <li>为什么企业宁可裁员也不降薪？</li>
+     <li>为什么二手车市场容易崩坏？</li>
+     <li>为什么零利率也可能救不了经济？</li>
+    </ul>
+   </div>
+  </div>
+  <div class="tip">说明：本页为经济思想史与流派方法论的教学性梳理，年代、人物与命题按通行教科书口径呈现；"失效边界"一格为教学化概括，用于提示各流派在学术史上的常见批评，不等同于定论。现实政策分析请以最新数据与专业研究为准。</div>
+ </div>
+</footer>
+
+<button id="top" title="回到顶部">↑</button>
+<script>
+var links=Array.prototype.slice.call(document.querySelectorAll('.nav-in a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+window.addEventListener('scroll',function(){
+ var y=window.scrollY+130,cur=-1;
+ secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+ links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+ var t=document.getElementById('top');t.style.display=window.scrollY>700?'block':'none';
+});
+document.getElementById('top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
