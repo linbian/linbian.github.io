@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经济学派的思维框架 · 从重商主义到行为经济学 | 经济思想史讲义</title>
+<style>
+:root{
+  --ink:#16283c; --ink2:#2c4460; --paper:#f6f3ec; --card:#ffffff;
+  --gold:#b8892b; --line:#e2ddd2; --muted:#6b7b8c;
+  --s1:#8a5a3b; --s2:#5f7a4a; --s3:#1f5f7a; --s4:#a63d40; --s5:#2b5d8c;
+  --s6:#7a4a86; --s7:#3d7a6b; --s8:#c07a1e; --s9:#4a5fa8; --s10:#b04a72;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  line-height:1.85; font-size:16px;
+}
+h1,h2,h3,h4{font-family:"Songti SC","Noto Serif CJK SC",serif; margin:0}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:linear-gradient(160deg,#102438 0%,#1d3c5a 55%,#26506e 100%);
+  color:#f3efe6; padding:70px 0 56px; position:relative; overflow:hidden;
+}
+.hero::after{
+  content:""; position:absolute; right:-120px; top:-60px; width:420px; height:420px;
+  border:1px solid rgba(184,137,43,.35); border-radius:50%;
+}
+.hero::before{
+  content:""; position:absolute; right:-40px; top:60px; width:300px; height:300px;
+  border:1px solid rgba(184,137,43,.2); border-radius:50%;
+}
+.hero .kicker{color:var(--gold); letter-spacing:.32em; font-size:13px; margin-bottom:18px}
+.hero h1{font-size:44px; line-height:1.28; letter-spacing:2px}
+.hero h1 em{font-style:normal; color:#e8c877}
+.hero .sub{margin-top:20px; max-width:760px; color:#cfdbe6; font-size:16px}
+.hero .byline{margin-top:26px; font-size:14px; color:#9fb3c6; border-left:3px solid var(--gold); padding-left:14px}
+.hero .byline b{color:#e8c877; font-weight:normal}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky; top:0; z-index:50; background:rgba(246,243,236,.96);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  box-shadow:0 2px 14px rgba(22,40,60,.06);
+}
+.nav-inner{max-width:1180px; margin:0 auto; padding:10px 24px; display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.nav-inner .lbl{font-size:12px; color:var(--muted); letter-spacing:.18em; margin-right:6px}
+.nav a{
+  font-size:13px; color:var(--ink2); text-decoration:none; padding:5px 11px; border-radius:20px;
+  border:1px solid transparent; white-space:nowrap; transition:.2s;
+}
+.nav a:hover{background:#eae5da; border-color:var(--line)}
+.nav a.on{background:var(--ink); color:#fff}
+
+/* ---------- 通用 ---------- */
+.section-title{
+  display:flex; align-items:baseline; gap:14px; margin:64px 0 22px;
+  border-bottom:2px solid var(--ink); padding-bottom:12px;
+}
+.section-title h2{font-size:27px; letter-spacing:1px}
+.section-title .en{font-size:13px; color:var(--muted); letter-spacing:.18em}
+.lead{background:#fff; border-left:4px solid var(--gold); padding:20px 24px; margin:24px 0; font-size:15.5px; color:#3b4a5a}
+.lead b{color:var(--ink)}
+
+/* ---------- 时间轴 ---------- */
+.timeline{display:flex; gap:10px; overflow-x:auto; padding:18px 0 24px; margin:0 -4px}
+.tl-card{
+  flex:0 0 168px; background:#fff; border:1px solid var(--line); border-top:4px solid var(--accent,var(--ink));
+  padding:14px 14px 16px; border-radius:4px; text-decoration:none; color:var(--ink); transition:.2s;
+}
+.tl-card:hover{transform:translateY(-4px); box-shadow:0 8px 20px rgba(22,40,60,.12)}
+.tl-card .yr{font-size:12px; color:var(--accent); letter-spacing:.08em; font-family:Georgia,serif}
+.tl-card .nm{font-size:15px; font-weight:bold; margin:6px 0 4px}
+.tl-card .who{font-size:12px; color:var(--muted); line-height:1.6}
+
+/* ---------- 速查表 ---------- */
+table.grid{width:100%; border-collapse:collapse; background:#fff; font-size:14px; margin:18px 0}
+table.grid th{background:var(--ink); color:#f4f0e6; padding:11px 12px; text-align:left; font-weight:normal; letter-spacing:.05em}
+table.grid td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.7}
+table.grid tr:hover td{background:#faf7f0}
+table.grid td:first-child{font-weight:bold; white-space:nowrap; color:var(--ink)}
+.sticky-th th{position:sticky; top:52px}
+
+/* ---------- 学派 SECTION ---------- */
+.school{
+  background:#fff; border:1px solid var(--line); border-radius:6px; margin:34px 0; overflow:hidden;
+  box-shadow:0 3px 18px rgba(22,40,60,.05);
+}
+.school-head{
+  background:linear-gradient(120deg,var(--accent) 0%,rgba(0,0,0,.18) 100%), var(--accent);
+  color:#fff; padding:26px 28px; display:flex; gap:22px; align-items:flex-start;
+}
+.school-num{
+  font-family:Georgia,serif; font-size:46px; line-height:1; opacity:.55; flex:0 0 auto; padding-top:2px;
+}
+.school-head h2{font-size:26px; letter-spacing:1px}
+.school-head h2 .en{font-size:13px; opacity:.8; letter-spacing:.16em; margin-left:8px}
+.school-meta{margin:8px 0 0; font-size:13.5px; opacity:.92}
+.school-slogan{margin:10px 0 0; font-size:15px; font-style:italic; opacity:.95; border-left:3px solid rgba(255,255,255,.5); padding-left:12px}
+.school-body{padding:24px 28px 30px}
+
+/* ---------- 框架流 ---------- */
+.frame{background:#f7f4ee; border:1px solid var(--line); border-radius:5px; padding:18px 20px; margin-bottom:26px}
+.frame-title{font-size:13px; letter-spacing:.24em; color:var(--accent); margin-bottom:14px; font-weight:bold}
+.frame-flow{display:flex; align-items:stretch; gap:0; flex-wrap:wrap}
+.f-box{
+  flex:1 1 150px; min-width:140px; background:#fff; border:1px solid var(--line);
+  border-top:3px solid var(--accent); padding:11px 13px; position:relative;
+}
+.f-box b{display:block; font-size:12px; letter-spacing:.12em; color:var(--accent); margin-bottom:5px}
+.f-box span{font-size:13.5px; color:#3d4d5e; line-height:1.65}
+.arrow{
+  flex:0 0 26px; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:17px;
+}
+
+/* ---------- 知识点 ---------- */
+.kp{border:1px solid var(--line); border-radius:5px; margin-bottom:16px; overflow:hidden}
+.kp-head{background:#fbf9f4; padding:13px 18px; display:flex; gap:12px; align-items:center; border-bottom:1px solid var(--line)}
+.layer{
+  flex:0 0 auto; font-family:Georgia,serif; font-size:11.5px; letter-spacing:.1em;
+  background:var(--accent); color:#fff; padding:3px 9px; border-radius:3px;
+}
+.kp-head h3{font-size:17.5px; letter-spacing:.5px}
+.kp-body{padding:14px 18px; font-size:15px; color:#3b4a5a; border-bottom:1px dashed var(--line)}
+.kp-body .term{color:var(--accent); font-weight:bold}
+.stories{padding:8px 18px 16px}
+.stories-lbl{font-size:12px; color:var(--muted); letter-spacing:.18em; margin:8px 0 6px}
+details.story{border-left:3px solid #e6e0d4; padding:6px 0 6px 12px; margin:6px 0}
+details.story[open]{border-left-color:var(--accent); background:#fcfbf7}
+details.story summary{
+  cursor:pointer; font-size:14.5px; color:var(--ink2); padding:4px 0; list-style:none;
+}
+details.story summary::-webkit-details-marker{display:none}
+details.story summary::before{content:"▸ "; color:var(--accent)}
+details.story[open] summary::before{content:"▾ "}
+details.story summary:hover{color:var(--accent)}
+details.story p{margin:6px 0 8px 16px; font-size:14.5px; color:#43536a; background:#fff; padding:10px 14px; border:1px solid var(--line); border-radius:4px}
+.expand-all{
+  background:var(--accent); color:#fff; border:none; padding:6px 14px; font-size:12.5px;
+  border-radius:20px; cursor:pointer; letter-spacing:.06em;
+}
+.expand-all:hover{filter:brightness(.9)}
+
+/* ---------- 对比 ---------- */
+.debate{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); margin:16px 0; background:#fff}
+.debate>div{padding:18px 22px}
+.debate .left{border-right:1px solid var(--line)}
+.debate h4{font-size:16px; margin-bottom:8px; letter-spacing:.5px}
+.debate .vs{
+  grid-column:1/-1; text-align:center; background:var(--ink); color:#f4f0e6; font-size:12px;
+  letter-spacing:.3em; padding:7px;
+}
+.debate p{font-size:14.5px; margin:6px 0; color:#43536a}
+.debate .left{border-left:5px solid var(--c1,var(--s3))}
+.debate .right{border-left:5px solid var(--c2,var(--s8))}
+
+/* ---------- 树图 ---------- */
+.tree{background:#fff; border:1px solid var(--line); padding:26px; border-radius:6px; overflow-x:auto}
+.tn{display:inline-block; background:#f7f4ee; border:1px solid var(--line); border-top:3px solid var(--accent,#666);
+  padding:8px 14px; font-size:13.5px; border-radius:4px; margin:5px; white-space:nowrap}
+.tn b{display:block; font-size:11px; color:var(--muted); letter-spacing:.1em; font-weight:normal}
+.trow{padding:8px 0; border-bottom:1px dashed var(--line)}
+.trow:last-child{border:none}
+.trow .lab{display:inline-block; width:96px; font-size:12.5px; color:var(--gold); letter-spacing:.1em; vertical-align:middle}
+
+/* ---------- 尾 ---------- */
+footer{background:var(--ink); color:#b9c6d2; padding:44px 0 50px; margin-top:60px; font-size:14px}
+footer h3{color:#e8c877; font-size:19px; margin-bottom:14px; letter-spacing:1px}
+footer .cols{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:30px}
+footer ul{margin:6px 0; padding-left:18px}
+footer li{margin:5px 0}
+.tip{font-size:13px; color:#8fa0b1; margin-top:22px; border-top:1px solid #33475c; padding-top:14px}
+#top-btn{
+  position:fixed; right:26px; bottom:30px; width:44px; height:44px; border-radius:50%;
+  background:var(--ink); color:#e8c877; border:none; font-size:18px; cursor:pointer; display:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.25); z-index:60;
+}
+@media (max-width:820px){
+  .hero h1{font-size:31px}
+  .debate{grid-template-columns:1fr}
+  .debate .left{border-right:none; border-bottom:1px solid var(--line)}
+  footer .cols{grid-template-columns:1fr}
+  .school-body{padding:18px 16px 22px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">LECTURES ON THE HISTORY OF ECONOMIC THOUGHT</div>
+    <h1>经济学派的<em>思维框架</em><br>从重商主义的金银，到行为经济人的偏误</h1>
+    <p class="sub">本讲义按"框架 → 知识点 → 故事"三层结构展开：先给出每个学派借以看世界的<strong>思维骨架</strong>，再逐层填充<strong>理论知识点</strong>，最后用<strong>生活化的故事</strong>把抽象命题钉进直觉。十大学派，百余则故事，一张贯穿三百年的思想地图。</p>
+    <div class="byline">主讲：<b>一位教了三十年经济思想史的教授</b> —— "理论不是背诵的结论，而是看世界的一副眼镜。戴不同的眼镜，同一个现象会长出完全不同的样子。"</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <span class="lbl">学派导航</span>
+    <a href="#overview">总览</a>
+    <a href="#s1">①重商</a><a href="#s2">②重农</a><a href="#s3">③古典</a><a href="#s4">④马克思</a>
+    <a href="#s5">⑤新古典</a><a href="#s6">⑥奥地利</a><a href="#s7">⑦制度</a><a href="#s8">⑧凯恩斯</a>
+    <a href="#s9">⑨货币/理性预期</a><a href="#s10">⑩行为与信息</a>
+    <a href="#compare">异同</a><a href="#tree">谱系</a><a href="#end">结语</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div id="overview">
+  <div class="section-title"><h2>总览</h2><span class="en">OVERVIEW · 十派速查</span></div>
+  <div class="lead">
+    教授的开场白：<b>经济学说史不是"错误被纠正"的进步史，而是"问题被替换"的历史。</b>
+    每一代学派都生于某个时代的紧迫难题：重商主义面对的是民族国家如何富强；古典学派面对的是分工与增长为何发生；马克思面对的是工厂里的贫富分化；凯恩斯面对的是大萧条里闲置的机器与饥饿的失业者；行为经济学者面对的是"理性人"模型解释不了的真实人类。
+    <b>先记住问题，再记住答案。</b>
+  </div>
+
+  <div class="timeline">
+    <a class="tl-card" href="#s1" style="--accent:var(--s1)"><div class="yr">1500–1750</div><div class="nm">重商主义</div><div class="who">托马斯·孟 · 柯尔贝尔</div></a>
+    <a class="tl-card" href="#s2" style="--accent:var(--s2)"><div class="yr">1750–1780</div><div class="nm">重农学派</div><div class="who">魁奈 · 杜尔哥</div></a>
+    <a class="tl-card" href="#s3" style="--accent:var(--s3)"><div class="yr">1776–1870</div><div class="nm">古典政治经济学</div><div class="who">斯密 · 李嘉图 · 穆勒</div></a>
+    <a class="tl-card" href="#s4" style="--accent:var(--s4)"><div class="yr">1867–</div><div class="nm">马克思主义经济学</div><div class="who">马克思 · 列宁</div></a>
+    <a class="tl-card" href="#s5" style="--accent:var(--s5)"><div class="yr">1871–</div><div class="nm">新古典（边际革命）</div><div class="who">马歇尔 · 瓦尔拉斯</div></a>
+    <a class="tl-card" href="#s6" style="--accent:var(--s6)"><div class="yr">1871–</div><div class="nm">奥地利学派</div><div class="who">门格尔 · 米塞斯 · 哈耶克</div></a>
+    <a class="tl-card" href="#s7" style="--accent:var(--s7)"><div class="yr">1900–</div><div class="nm">制度经济学</div><div class="who">凡勃伦 · 科斯 · 诺斯</div></a>
+    <a class="tl-card" href="#s8" style="--accent:var(--s8)"><div class="yr">1936–</div><div class="nm">凯恩斯主义</div><div class="who">凯恩斯 · 萨缪尔森</div></a>
+    <a class="tl-card" href="#s9" style="--accent:var(--s9)"><div class="yr">1960–</div><div class="nm">货币主义/新古典宏观</div><div class="who">弗里德曼 · 卢卡斯</div></a>
+    <a class="tl-card" href="#s10" style="--accent:var(--s10)"><div class="yr">1970–</div><div class="nm">行为与信息经济学</div><div class="who">卡尼曼 · 塞勒 · 阿克洛夫</div></a>
+  </div>
+
+  <table class="grid">
+    <tr><th style="width:110px">学派</th><th>它回答的核心问题</th><th>一句话主张</th><th>关键词</th></tr>
+    <tr><td>重商主义</td><td>国家如何富强？</td><td>财富＝金银，金银来自贸易顺差</td><td>零和、顺差、关税、航海法</td></tr>
+    <tr><td>重农学派</td><td>财富从哪里"长"出来？</td><td>土地产出的"纯产品"是唯一剩余</td><td>自然秩序、经济表、单一税</td></tr>
+    <tr><td>古典学派</td><td>分工与增长从何而来？</td><td>自利＋分工＋竞争＝国民财富</td><td>看不见的手、比较优势、萨伊定律</td></tr>
+    <tr><td>马克思</td><td>增长的果实归谁？</td><td>利润来自对劳动的剩余占有</td><td>剩余价值、积累、危机、异化</td></tr>
+    <tr><td>新古典</td><td>稀缺资源如何配置？</td><td>价值＝边际效用，价格配平供需</td><td>边际、均衡、弹性、帕累托最优</td></tr>
+    <tr><td>奥地利</td><td>分散的知识如何被协调？</td><td>市场是发现程序，价格是信号</td><td>主观价值、迂回生产、商业周期</td></tr>
+    <tr><td>制度</td><td>为什么有的国家富、有的穷？</td><td>制度决定交易成本，决定增长</td><td>交易成本、产权、路径依赖</td></tr>
+    <tr><td>凯恩斯</td><td>为什么会有非自愿失业？</td><td>有效需求不足，需要需求管理</td><td>乘数、流动性陷阱、刚性</td></tr>
+    <tr><td>货币/新古典宏观</td><td>政策真的有效吗？</td><td>通胀永远是货币现象，预期会抵消政策</td><td>自然率、理性预期、规则</td></tr>
+    <tr><td>行为与信息</td><td>真人怎么决策？信息不对称怎么办？</td><td>人有限理性，市场会被偏误与柠檬拖垮</td><td>损失厌恶、助推、逆向选择</td></tr>
+  </table>
+</div>
+
+<!-- ============ 学派 1 ============ -->
+<section class="school" id="s1" style="--accent:var(--s1)">
+  <div class="school-head">
+    <div class="school-num">01</div>
+    <div>
+      <h2>重商主义 <span class="en">MERCANTILISM</span></h2>
+      <p class="school-meta">约 1500—1750 年 · 托马斯·孟、柯尔贝尔、约翰·劳 | 批判者：休谟、斯密</p>
+      <p class="school-slogan">"出口多于进口，金银自然流入；金银即国力。"</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>人逐利、国家逐强；国际关系是长久的竞争状态</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>商人账房式的经验归纳：看贸易差额、看国库金银</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>顺差 → 金银流入 → 货币增多 → 工商业与就业扩张</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>世界观</b><span>世界财富是固定存量，国际贸易是零和博弈</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>高关税、出口补贴、航海法、殖民地垄断、禁金银出口</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>财富＝金银：把"交换媒介"误当成了"财富本身"</h3></div>
+      <p class="kp-body">在没有纸币与信用体系的年代，国家能直接动用的战备资源就是金银。重商主义者把"能买东西的货币"等同于"能被消费的财富"，于是定下铁律：<span class="term">顺差即富强，逆差即失血</span>。这一混淆后来被休谟与斯密彻底击破——真正的财富是生产能力与可消费的产出。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 西班牙的"价格革命"：金银越多，反而越穷</summary><p>16世纪，西班牙从美洲运回了天文数字的黄金白银，国王以为自己拥有了世界。可几十年后，国内物价涨了四倍，本国工业被廉价进口货冲垮，金银转手流向英法荷的商人。就像一个人继承了巨额遗产却只会买买买：账户数字曾很大，最后留下的是涨价的市场和空虚的工厂。金银是"可以换东西的票"，不是"东西"。</p></details>
+      <details class="story"><summary>② 明朝的"白银帝国"：吸纳了世界一半白银，却没长出资本</summary><p>16—17世纪，日本与美洲的白银顺着马尼拉大帆船涌入中国，江南丝织业空前繁荣，国库里银锭堆积。但白银最终大多沉淀在地主的地窖与田产里，没有变成机器与工厂。这像一家人靠着拆迁款把日子过得体面，却没有投资教育与生意：钱来了又走，生产能力没变。财富在"存量"，不在"流量中的金属"。</p></details>
+      <details class="story"><summary>③ 荷兰商人的顿悟：钱要转起来才是钱</summary><p>荷兰东印度公司的董事们发现，把银币锁在阿姆斯特丹的金库里，一年后还是那么多；而把它变成一趟香料航程，回来就是三倍。于是他们发明了现代股份公司与证券交易所——追求的是资本的周转速度，而非金银的堆积。这正如今天有人把钱存床垫下，有人拿去做生意：同样一笔钱，转与不转，结局天差地别。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>零和世界观：贸易是"我多你少"的拔河</h3></div>
+      <p class="kp-body">重商主义者相信世界贸易的蛋糕不会变大，因此<span class="term">一国之得必为另一国之失</span>，由此派生出"贸易嫉妒"（trade jealousy）——看到邻国繁荣就仿佛自己被抢走了什么。这正是后来"比较优势"要推翻的第一块砖：贸易可以同时让两头变大。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 英荷四次战争与《航海法》：抢生意抢到开炮</summary><p>1651年英国通过《航海法》，规定进出英国的货物必须由英国船运输，直接掐住"海上马车夫"荷兰的命脉，随后爆发四次英荷战争。两边的逻辑都是：航运生意只有那么多，你多跑一趟我就少赚一趟。这就像两条街的早餐店互相砸对方招牌，却没想到可以一个卖豆浆一个卖油条、把整条街做旺。</p></details>
+      <details class="story"><summary>② 重商主义者的"贸易嫉妒"：看到邻居赚钱就睡不着</summary><p>17世纪英国小册子作者们见到荷兰人住大房子、吃好奶酪，就愤怒地写：荷兰人的富是从我们口袋里掏走的。他们甚至反对本国商人用荷兰船运货——哪怕更便宜。今天你也见过这种心理：同事升职，第一反应不是"我能学到什么"，而是"他是不是占了我的名额"。零和思维是一种情绪，也是一种很容易犯的推理错误。</p></details>
+      <details class="story"><summary>③ 现代的回声：芯片管制的零和逻辑</summary><p>21世纪的半导体出口管制，用的正是重商主义式语法：先进技术是固定份额，卡住对手就是保住自己。但历史给出了反例——封锁往往催生对方的自主研发（日本半导体被压制后韩国崛起，中国在被管制后加速国产替代）。这像两家互相封锁菜谱的饭馆，最后可能各自做出了更好吃的新菜。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>顺差—货币—产出：幼稚产业保护的思想源头</h3></div>
+      <p class="kp-body">重商主义并非只会算金银。它还有一套产业政策逻辑：用关税<span class="term">保护幼稚产业</span>、用补贴培育本国工匠、用国家力量打通市场。柯尔贝尔在法国办官营手工工场，是产业政策的第一次大规模实验；这条血脉后来传到李斯特、传到东亚"出口导向型"发展模式。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 柯尔贝尔的哥白林挂毯厂：国家扶持出来的奢侈品</summary><p>17世纪法国财政大臣柯尔贝尔把分散的织匠集中进官办工场，定标准、给补贴、禁原料出口，硬生生造出法国奢侈品工业。二百多年后，爱马仕、路易威登仍是法国出口的王牌。这像一位家长在孩子起步阶段砸钱报班、盯作业——早期保护若配上竞争与标准，确实能把一个弱小的手艺养成世界级产业。</p></details>
+      <details class="story"><summary>② 英国羊毛与圈地：用国家力量把农业改成工业原料基地</summary><p>英国为发展毛纺业，用关税阻止羊毛出口、用立法推动圈地，把农民变成工人，把农田变成牧场。代价惨烈（"羊吃人"），但也换来了第一个工业化国家。这像一个家庭决定"全家资源砸在大儿子读书上"：整体确实跃升了，可分配与代价问题会一直埋在那里，等着后来的学者去追问。</p></details>
+      <details class="story"><summary>③ 东亚出口导向：重商主义的现代成功版</summary><p>20世纪60—90年代，日本、韩国、新加坡用出口补贴、汇率低估、关税保护培育本国制造业，等到竞争力够了再开放。今天的中国新能源汽车、光伏产业的补贴与出口扩张，也是同一套语法的现代版。这像先把孩子关在家里练琴十年，再送上台比赛——保护期是关键，退出保护期的时机更关键。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 反例</span><h3>休谟的"价格—铸币流动机制"：顺差会自动消失</h3></div>
+      <p class="kp-body">1752年，休谟给出致命一击：顺差国金银流入 → 货币变多 → 物价上涨 → 出口变贵、进口变便宜 → 顺差自动消失。<span class="term">没有任何国家能永久维持顺差</span>，追求顺差就像试图永远按住一个弹簧。这是经济学史上第一个"自动均衡机制"模型，也是后来国际收支理论与特里芬难题的祖先。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 西班牙的反例：金银流入推高物价，反被自己打败</summary><p>西班牙金银最多，物价涨得最早最快，本国纺织品贵得卖不出去，反而要去买英国的呢绒。休谟的弹簧在这里第一次被看见：你越想攒金子，金子越把你自己的东西变贵。这像一个拼命涨工资的城市，最后发现自己的生活成本高到没人愿意来投资。</p></details>
+      <details class="story"><summary>② 泳池里的水：两国之间的"水位会自动找平"</summary><p>想象两个相通的泳池，A池拼命抽水进来，水位升高后水自然会流向B池，直到两边齐平。休谟说金银流动就是这么回事。今天你也能看到：一个国家长期顺差，本币就会升值压力、外汇储备膨胀，压力最终通过汇率与物价释放——这正是中美贸易摩擦背后那只看不见的水位计。</p></details>
+      <details class="story"><summary>③ 特里芬难题：美元时代的同一弹簧</summary><p>20世纪60年代，美国要向世界供应美元（逆差），又要维持美元信心（不能逆差太多）——这就是休谟弹簧的现代版本，也是布雷顿森林体系崩溃的根源。这像一家公司为全行业提供赊账，却要求自己账面永远漂亮：两个目标天然打架，迟早要选一个。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 2 ============ -->
+<section class="school" id="s2" style="--accent:var(--s2)">
+  <div class="school-head">
+    <div class="school-num">02</div>
+    <div>
+      <h2>重农学派 <span class="en">PHYSIOCRACY</span></h2>
+      <p class="school-meta">约 1750—1780 年 · 弗朗索瓦·魁奈、杜尔哥、老米拉波</p>
+      <p class="school-slogan">"土地给出'纯产品'；自然秩序之下，最好的政策是不干预。"</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>人受自然法支配，追求幸福；社会有"自然秩序"</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>把经济看作可解剖的有机体（魁奈是宫廷医生）</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>土地产出大于投入 → "纯产品"（净剩余）→ 养活全社会</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>结构划分</b><span>生产阶级（农业）/ 土地所有者 / 不生产阶级（工商）</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>自由放任、谷物自由贸易、单一土地税</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>自然秩序：经济像人体一样有自己运行的规律</h3></div>
+      <p class="kp-body">重农学派第一次明确提出：<span class="term">社会受自然法则支配，立法者只需发现它而不必发明它</span>。这是"经济规律客观存在"这一信念的起点，也是"自由放任"（laissez-faire）的哲学根基。魁奈把经济比作人体血液循环——把医生视角带进了经济学。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 宫廷医生的经济学：用血液循环画经济循环</summary><p>魁奈是路易十五的御医，整天给贵妇放血、量脉搏。他忽然想到：社会不也像一具身体吗？粮食从农场流向城市，货币从城市流回农场，堵住了就是病。于是他画出了《经济表》。这像一位中医把"气血不通"翻译成"流通不畅"——医学给了经济学第一个结构隐喻，也给了它"让身体自己好起来"的治疗哲学。</p></details>
+      <details class="story"><summary>② "欧洲的孔子"：魁奈向中国借来的自然秩序</summary><p>魁奈读传教士带回的中国典籍，着迷于"天人合一""无为而治"，写下《中国的专制制度》，认为中国的重农与顺应天时正是自然秩序的样板，被同代人称为"欧洲的孔子"。这像一个西方设计师看到苏州园林，惊叹"原来不修剪也能这么美"——他读到的中国有想象成分，但那份"少干预"的灵感真实地塑造了欧洲的自由放任思想。</p></details>
+      <details class="story"><summary>③ 现代回声：生态学与"让系统自己长"</summary><p>今天我们谈湿地修复、谈雨林恢复，思路是：把外来干扰撤掉，系统会自己长回来。这正是重农学派"自然秩序"的后代。这像你家阳台的花：天天搬进搬出、乱施肥反而养死；放在合适的光照下，它自己会长。经济学从这里第一次学会"敬畏系统的自组织能力"。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>"纯产品"：只有土地能"无中生有"地创造剩余</h3></div>
+      <p class="kp-body">重农学派认为：农业中播下一斗收获十斗，差额是<span class="term">自然力的赠礼（纯产品）</span>；工匠把木材做成柜子，价值只是"加总"而没有新增。因此工业是"不生产"的。这个结论显然是错的，但它提出了一个真问题——<span class="term">"剩余"从何而来</span>——这个问题后来被马克思、李嘉图、新古典依次接手。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 一斗种子与十斗收成：可看见的"白来的"剩余</summary><p>春天撒下一袋谷种，秋天收回十袋。农民会说：多出来的九袋是老天爷给的。重农学派正是这么想的，所以把农业叫"生产性"的。这像你在阳台种一盆番茄：花几块钱种子，摘了几十块的果子——你会本能地觉得"这是自然白送的"，而工厂里工人把零件装成自行车，你却觉得"这只是把成本合起来"。</p></details>
+      <details class="story"><summary>② 木匠的反驳：改变形态难道不是创造？</summary><p>魁奈说木匠只是把木材的价值"搬"到柜子上，没创造新东西。可你去家具店看看：一堆木头卖300元，做成一张桌子卖3000元。这个差价显然不只是搬运。今天的回答是：效用（有用性）被创造了，价值来自人们对"可用之桌"的主观评价。这像一堆面粉不值钱、烤成面包就值钱——厨房里的增值，重农学派当年看不见。</p></details>
+      <details class="story"><summary>③ 现代版争论：粮食安全是"战略资产"</summary><p>今天许多国家补贴农业、限制耕地转化，理由听着重农味十足：土地会自己产粮，工厂停产就什么都没有。疫情与战争期间，粮食出口国纷纷限制出口，正是"纯产品"逻辑的回潮。这像家里老人坚持存米、存油——不完全理性，但在断供风险面前，那份"土地会自己长出东西"的安全感无可替代。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>《经济表》：人类第一张宏观循环流量图</h3></div>
+      <p class="kp-body">1758年，魁奈用一张"之"字形表，追踪一笔<span class="term">600里弗尔的货币在三大阶级之间如何流转</span>，最终回到起点。这是投入产出表、资金流量表、GDP循环图、CGE模型的共同祖先——它第一次把经济当作"互相购买彼此产出的整体"来研究。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 600里弗尔的旅行：一笔钱的环游</summary><p>地主把600里弗尔地租付给农场主；农场主拿一半去城里买衣服、工具；工匠拿这笔钱又回农场买粮食；钱流回农场，农场主再交下一年的租。魁奈用"之"字线条画出这条路线。这像你发工资5000元：交房租给房东、买菜给菜贩、菜贩去你家店消费——钱绕一圈回来，整个小区都活了。宏观经济学就诞生在这一圈里。</p></details>
+      <details class="story"><summary>② 家庭账本里的"循环流量"</summary><p>一家的钱流向菜市场、学校、淘宝；老板收了钱又发工资给员工；员工再去消费。谁都不敢停：一旦所有人同时不花钱，所有人的收入同时消失。这像村里三家店互相买东西，一家关门，另两家立刻冷清。《经济表》教给我们最重要的一课是：一个人的支出，永远是另一个人的收入。</p></details>
+      <details class="story"><summary>③ 现代版：央行的资金流量表与GDP循环</summary><p>今天各国央行每季度发布资金流量表，追踪居民、企业、政府、金融部门之间谁欠谁、谁买谁的资产——结构跟魁奈那张表一模一样，只是数字从里弗尔变成了万亿。这像你用记账App看一年钱的去向：看似琐碎，却能一眼看出"钱卡在哪一环不转了"。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L4 政策</span><h3>单一土地税与自由贸易：第一份自由主义改革纲领</h3></div>
+      <p class="kp-body">既然所有剩余最终来自土地，那么<span class="term">一切税最终都落在土地租金上</span>，不如简化为单一土地税；既然自然秩序最优，就应取消谷物管制与行会垄断。杜尔哥真的去做了，然后被既得利益者赶下台——经济学史上第一场"改革遇到阻力"的现场课。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 杜尔哥与"面粉战争"：改革者被面包打败</summary><p>1774年杜尔哥任法国财政总监，取消谷物贸易管制，让粮食自由流通。次年歉收，粮价上涨，谣言说政府在囤粮，全国爆发抢粮骚乱，史称"面粉战争"，杜尔哥随即被免职。这像公司里一位经理砍掉冗余流程，第一次出点差错就被反对者赶走——正确的政策若没有缓冲与沟通，往往死在半路。</p></details>
+      <details class="story"><summary>② 亨利·乔治与土地增值税：单一税的跨世纪回声</summary><p>19世纪美国人亨利·乔治读重农学派，提出：土地增值是社会造成的，不该归地主，因此只需征土地税（"单一税"）。今天新加坡、中国香港的土地批租制度与房产税讨论，都有这个影子。这像小区修了地铁，你家房价涨了一百万——那笔涨出来的钱，该归你还是归修地铁的全体纳税人？</p></details>
+      <details class="story"><summary>③ 欧盟农业补贴：重农主义的现代争论</summary><p>欧盟共同农业政策长期把四成预算投给农业，理由是"粮食安全与乡村存续"——听着重农味十足；反对者则说这是对低效部门的输血。今天的全球农业补贴谈判仍卡在这里。这像一家人讨论"要不要继续给老家种地的叔叔补贴"：情感、安全与效率，永远说不清谁赢。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 3 ============ -->
+<section class="school" id="s3" style="--accent:var(--s3)">
+  <div class="school-head">
+    <div class="school-num">03</div>
+    <div>
+      <h2>古典政治经济学 <span class="en">CLASSICAL POLITICAL ECONOMY</span></h2>
+      <p class="school-meta">1776—1870 年代 · 亚当·斯密、大卫·李嘉图、马尔萨斯、萨伊、J.S.穆勒</p>
+      <p class="school-slogan">"我们期待的晚餐，不是出于屠夫的仁慈，而是出于他对自身利益的关切。"</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>自利但受同情心与正义规则约束的个人</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>长期视角 + 抽象演绎 + 阶级（收入）分析</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>分工提高生产率 → 资本积累 → 增长；竞争使利润平均化</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>价值与分配</b><span>劳动价值/生产成本定长期价格；工资·利润·地租三分</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>自由放任、自由贸易、守夜人国家、健全财政</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>看不见的手：自利在竞争中转化为公益</h3></div>
+      <p class="kp-body">斯密最伟大的洞见：<span class="term">分散的个人无需被"设计"，价格与竞争会把自利导向社会需要的结果</span>。但请注意教授的提醒——斯密从未说过"贪婪是好的"，《道德情操论》里的人有同情心，市场只在"正义的法律框架内"才起作用。把斯密读成"市场万能"是后世最大的误读。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 清晨四点的面包师：他不是因为爱你才起床</summary><p>面包师凌晨揉面，不是心疼你饿，而是要养家。可正因为如此，你六点就能买到热面包。斯密说：他从利己出发，却被一只看不见的手引导，做到了他本不打算做的事。这像外卖骑手风雨无阻地送餐——动机是钱，结果是你吃上了饭。公益常常是私利的副产品，这正是市场最奇妙的地方。</p></details>
+      <details class="story"><summary>② 曼德维尔的《蜜蜂的寓言》：私恶如何变成公德</summary><p>18世纪曼德维尔写寓言：一群蜜蜂个个虚荣奢侈，蜂巢却繁荣无比；一旦它们变得节俭朴素，整个蜂巢立刻萧条。这个"私恶即公益"的悖论深深刺激了斯密与凯恩斯。今天你仍能看见：奢侈品、网红餐厅、演唱会看似浪费，却养活了设计师、厨师、灯光师一整条产业链。</p></details>
+      <details class="story"><summary>③ 网约车的洪流：没人指挥，车却来了</summary><p>下雨天打车难，平台加价，司机们不约而同往城里赶——没有任何调度员发命令，只是"能多赚"这个信号。半小时后车够了。这像春节前超市自动增加收银台、节假日民宿自动涨价招来更多房东。看不见的手的现代形态就是：价格替所有人传递了"哪里最需要你"。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>分工：财富增长的第一发动机（《国富论》开篇第一件事）</h3></div>
+      <p class="kp-body">斯密开篇就写制针厂：<span class="term">分工受市场规模限制</span>。分工提高效率的原因有三：熟能生巧、省掉转换工序的时间、激发专用工具发明。这条链条后来通向"专业化—市场规模—增长"的整个发展经济学。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 斯密的制针厂：10个人一天做48000根针</summary><p>《国富论》第一章：一个人独自制针，一天做不出20根；把抽线、拉直、切段、磨尖、装头分成18道工序，10个工人一天能造出48000根，人均4800根。这像包饺子：一个人擀皮、包、煮，一小时二十个；三个人分工，一小时一百个。分工不是让人更累，而是让每个人只做一件事并把它做到极致。</p></details>
+      <details class="story"><summary>② iPhone与深圳：一部手机背后的全球分工</summary><p>芯片在台湾地区代工、屏幕在韩国、摄像头在日本、组装在郑州、设计在加州、稀土来自中国内地——没有哪一个国家能独立造出iPhone。斯密说分工受市场规模限制，而在全球化时代，市场就是世界。这像一桌年夜饭：你炒菜、我炖汤、他摆盘，效率来自"世界足够大，专业才划算"。</p></details>
+      <details class="story"><summary>③ 餐厅后厨的流水线：为什么快餐能三分钟出餐</summary><p>快餐店后厨：一个人炸薯条、一个人煎肉饼、一个人打包，每人只做一步。因为量大（市场大），细分才划算；换成村里小饭馆，老板一个人从头做到尾。这解释了为什么大城市的专业化程度惊人（甚至有"只修拉链"的店），而小县城什么店都得"啥都干一点"。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>比较优势：即使样样不如人，也该做贸易</h3></div>
+      <p class="kp-body">李嘉图1817年的证明：<span class="term">决定贸易的不是绝对成本，而是机会成本（相对效率）</span>。英国呢绒、葡萄牙葡萄酒的经典例子说明：哪怕一国在所有产品上都更强，双方仍能通过专攻各自机会成本更低的产品而同时获益。这是自由贸易最强的一块基石，也是"正和世界"对重商主义零和观的决定性胜利。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 李嘉图的呢绒与葡萄酒：样样更强也要分工</summary><p>葡萄牙造酒和织呢绒都比英国省工，看起来该自己全包。但李嘉图算过：葡萄牙在酒上优势更大（80 vs 120工），英国在呢绒上劣势更小（100 vs 90工）。于是葡萄牙专产酒、英国专产呢绒，两国加起来能喝到更多酒、穿上更多呢绒。这像两口子：妻子做饭又快又好吃，但洗碗慢；丈夫做饭一般，洗碗飞快——最优解是妻子做饭、丈夫洗碗。</p></details>
+      <details class="story"><summary>② 律师与秘书：打字更快的人不该自己打字</summary><p>一位律师打字比秘书还快，那他该自己打吗？不该。因为他把一小时用在高强度法律咨询上值2000元，秘书打字一小时只值50元——哪怕他打字更快，他的机会成本更高。这像公司老板亲自贴发票：省了50元，却亏掉了两万元的会议。比较优势讲的就是："更快"不重要，"更划算"才重要。</p></details>
+      <details class="story"><summary>③ NBA球星自己洗碗吗？</summary><p>球星身高体壮、动作快，洗碗大概也比保姆利索。可他一小时训练能创造上万美元价值，洗碗省下的只是十美元。所以他雇人洗碗，自己练球——双方都赚。这解释了现实：发达国家做研发与品牌、发展中国家做制造，不是因为谁"不行"，而是各自的机会成本不同。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 推论</span><h3>萨伊定律与马尔萨斯陷阱：古典的两张面孔</h3></div>
+      <p class="kp-body">古典阵营内部有两股力量：<span class="term">萨伊定律</span>"供给创造自身的需求"（生产出来的东西总能卖掉，因此普遍过剩不可能）；<span class="term">马尔萨斯与李嘉图</span>则悲观——人口按几何级数增长、生活资料按算术级数增长（马尔萨斯），地租吞掉利润、增长终将停在"静止状态"（李嘉图、穆勒）。后来凯恩斯正是从击破萨伊定律起家的。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 大萧条的悖论：一边倒牛奶，一边排队领面包</summary><p>1930年代美国，农场主把牛奶倒进河里、把小麦烧掉，而城市里失业者排着长队领救济面包。萨伊定律在此彻底破产：产能存在，购买力不存在。这像一个Party：厨房里堆满食物，客人却都没带钱——东西在那儿，需求不在那儿。凯恩斯正是从这条队伍里走出来的。</p></details>
+      <details class="story"><summary>② 爱尔兰土豆饥荒：马尔萨斯的黑色预言</summary><p>19世纪爱尔兰人口激增，几乎全靠土豆维生；土豆枯萎病一来，百万人饿死、百万人逃往美国。马尔萨斯说：人口按几何级数增长，食物只能按算术级数增长，差距迟早以饥荒、战争、疾病来"校正"。这像一个鱼缸：鱼多了，氧气不够，自然会死一批——残酷但确实是马尔萨斯的逻辑。</p></details>
+      <details class="story"><summary>③ 日本"失去的三十年"：萨伊定律的现代反例</summary><p>1990年代后日本企业技术一流、产品优质，却长期内需不足、物价不涨、经济停滞——生产能力强，需求跟不上。政府修了无数条路，也没把经济拉动。这像一个厨艺精湛的餐厅，菜做得再好，没人进门也白搭：这正是凯恩斯主义在20世纪最有力的反击证据。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 4 ============ -->
+<section class="school" id="s4" style="--accent:var(--s4)">
+  <div class="school-head">
+    <div class="school-num">04</div>
+    <div>
+      <h2>马克思主义政治经济学 <span class="en">MARXIAN ECONOMICS</span></h2>
+      <p class="school-meta">1867年《资本论》起 · 马克思、恩格斯 | 后继：列宁、卢森堡、巴兰与斯威齐、皮凯蒂（数据版）</p>
+      <p class="school-slogan">"资本来到世间，从头到脚，每个毛孔都滴着血和肮脏的东西。"</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>人是社会关系的总和；阶级地位决定立场</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>历史唯物主义：生产力 ↔ 生产关系的矛盾运动</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>劳动创造价值，工资只买劳动力 → 剩余价值被占有</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>动态规律</b><span>积累 → 两极分化 + 利润率下降 → 周期性危机</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>生产资料社会化；消灭雇佣劳动的剥削关系</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>剩余价值：工资买的是"劳动力"，不是"劳动"</h3></div>
+      <p class="kp-body">马克思的关键拆分：工人每天创造的价值（比如200元），大于他拿到的工资（120元），差额80元即<span class="term">剩余价值</span>，被生产资料所有者无偿占有。剥削率＝剩余价值/可变资本。这与新古典"工资＝劳动的边际产出"构成正面冲突——这是经济学史上最著名的一次对峙。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 咖啡师的40元拿铁</summary><p>一位咖啡师一小时做20杯拿铁，每杯40元，一小时为店里创造800元营收；扣掉原料房租，他创造的价值约300元，而他拿到的时薪是25元。马克思会说：差额去了谁那里？这像你帮人搬一天货挣200元，而那批货转手赚了2000元——你当然会想："我做的那部分，为什么只值这么多？"</p></details>
+      <details class="story"><summary>② 外卖骑手与平台抽成</summary><p>骑手风里雨里跑一单挣5元，平台从商家抽成20%、从用户收配送费。骑手常说"我最累，拿最少"。这就是当代版的剩余价值之争：谁提供了劳动，谁掌握了平台（生产资料），收益怎么分。这像村里有磨盘的人家替全村磨面收三成——拥有工具的人天然分得多。</p></details>
+      <details class="story"><summary>③ 苹果与富士康：一部手机的价值分布</summary><p>一部iPhone售价上千美元，组装厂工人拿到的加工费只占个位数百分比，大部分归于设计、品牌与渠道。马克思主义者说这是全球范围的剩余价值转移。这像一桌酒席：种菜的、养猪的拿零头，开餐厅的拿大头——"谁离消费者近、谁掌握品牌，谁分得多"。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 动态</span><h3>资本积累与两极分化：财富在一极，贫困在另一极</h3></div>
+      <p class="kp-body">马克思的积累规律：竞争逼迫资本家把剩余价值再投入机器，<span class="term">资本有机构成提高 → 产业后备军（失业）扩大 → 工资被压住</span>，结果是"一极积累财富，一极积累贫困"。21世纪皮凯蒂用两百年税务数据给出经验版本：<span class="term">r &gt; g</span>（资本收益率长期高于经济增长率），财富自然向少数人集中。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 滚雪球：钱多的人赚得更快</summary><p>有100万的人年化收益8%，一年8万；有1万的人同样8%，只有800元。绝对额差距越滚越大。马克思与皮凯蒂说的正是这个：资本收益率高于经济增长率时，继承财富比劳动致富更快。这像两棵树：一棵本来就高，阳光也先照到它。</p></details>
+      <details class="story"><summary>② "占领华尔街"的1%与99%</summary><p>2011年纽约祖科蒂公园，示威者举牌"我们是99%"——他们抗议的是金融危机的损失被社会化、收益被私有化。这正是马克思"积累两极分化"的现代画面。这像公司亏损要全员降薪、盈利时高管拿巨额奖金：风险共担，收益独享，愤怒就产生了。</p></details>
+      <details class="story"><summary>③ 沃尔玛家族与门店员工</summary><p>一个零售帝国家族的财富以千亿美元计，而门店员工中不少需要申领食品券。差距来自哪里？股东拿利润与股价增值，员工拿固定工资。这像一条河：上游修了水坝蓄水发电（收益归坝主），下游农户却缺水灌田。马克思问的就是：这条河的收益该怎么分？</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 动态</span><h3>经济危机：不是故障，而是资本主义的常态</h3></div>
+      <p class="kp-body">与古典"市场自动出清"相反，马克思认为危机是<span class="term">内生的、必然的</span>：生产无限扩张，而劳动者购买力被压低 → 生产过剩（更准确说是"实现困难"）→ 商品卖不掉 → 连锁违约与衰退。2008年金融危机后，《资本论》在德国销量数倍增长，正是因为这一诊断力。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 1929年倒牛奶：过剩与饥饿同时存在</summary><p>威斯康星的奶农把牛奶倒进沟里，而芝加哥的失业者在街头排队领粥。不是东西太多，而是人没钱买。马克思把这叫"生产相对过剩"——相对于支付能力过剩。这像服装厂仓库堆满衣服，而街上有人冬天没棉袄：堵点不在生产，在分配。</p></details>
+      <details class="story"><summary>② 2008年次贷：工人的房子与华尔街的赌注</summary><p>银行把房贷打包成证券卖给全球投资者，底层是收入增长停滞二十年的美国工人——他们借债维持生活，债务链条一断，全球金融崩塌。马克思式的解读：工资被压住 → 用信贷填补需求缺口 → 泡沫破裂。这像给一个营养不良的人打兴奋剂：跑得了一时，倒下是迟早的。</p></details>
+      <details class="story"><summary>③ 共享单车坟场：资本涌入后的产能过剩</summary><p>2017年，几十家共享单车公司烧钱投放，城市堆满五颜六色的单车，最后大片变成"单车坟场"，押金难退。这正是马克思描述的"资本过剩涌入热门部门 → 产能过剩 → 毁灭一部分资本"。这像全村人看到去年辣椒赚钱，今年全去种辣椒，结果价格跌到烂在地里。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>异化与商品拜物教：人与人的关系被物与物的关系掩盖</h3></div>
+      <p class="kp-body">马克思早期手稿中的人文命题：工人<span class="term">与产品、与劳动过程、与类本质、与他人的四重异化</span>；市场上人与人的社会关系表现为物与物的交换关系，这叫"商品拜物教"——我们崇拜商品，却看不见背后的人。这一视角深刻影响了后来的社会学、法兰克福学派与当代"数字劳动"研究。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 富士康流水线上的"一颗螺丝"</summary><p>一位工人每天重复同一个动作八千次，他不知道最终产品长什么样，也无法从产品中认出自己。马克思说：劳动本来是人的自我实现，现在变成了谋生的苦役。这像一位厨师被安排每天只切葱花，十年后他甚至忘了自己会做菜——人成了工序的附件。</p></details>
+      <details class="story"><summary>② 程序员与"永远看不见的模块"</summary><p>大厂程序员花半年优化某个推荐算法的一小块，代码上线、用户增长，而他从不知道自己影响了谁的消费选择。劳动成果疏离于劳动者，这是现代版异化。这像一位编剧只写剧本里所有的"门铃声"，他从没看过成片，也不知道观众为哪场戏落泪。</p></details>
+      <details class="story"><summary>③ 手机拜物教：你膜拜的是商品，忘了是谁造的</summary><p>发布会灯光下，新手机被当作有魔力的物件，粉丝彻夜排队；而组装线上那个十九岁的工人、刚果矿场里挖钴的少年，被彻底隐去。马克思把这叫拜物教：人与人的关系被物与物的关系遮蔽。这像你赞叹一双漂亮球鞋，却从没想过是谁在凌晨两点缝的鞋面。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 5 ============ -->
+<section class="school" id="s5" style="--accent:var(--s5)">
+  <div class="school-head">
+    <div class="school-num">05</div>
+    <div>
+      <h2>新古典经济学（边际革命） <span class="en">NEOCLASSICAL ECONOMICS</span></h2>
+      <p class="school-meta">1871— · 杰文斯、门格尔、瓦尔拉斯（三人同时"边际革命"）；马歇尔（综合）、克拉克、帕累托、庇古</p>
+      <p class="school-slogan">"价值不由过去投入的劳动决定，而由最后那一单位的边际效用决定。"</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>理性经济人：给定偏好与约束下最大化（效用/利润）</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>边际分析 + 均衡分析 + 数学建模、局部与一般均衡</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>边际效用递减 → 需求曲线向下；边际成本递增 → 供给向上</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>结果与效率</b><span>价格配平供需；竞争均衡达到帕累托最优</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>让价格起作用；只对"市场失灵"（外部性、垄断、公共品）矫正</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>边际效用递减：水与钻石悖论的破解</h3></div>
+      <p class="kp-body">"水必不可少却便宜，钻石无用却昂贵"——古典学派的劳动价值论答不了。1870年代三人同时给出答案：<span class="term">决定价格的不是总效用，而是最后一单位的边际效用</span>。水多，最后一杯水的效用低；钻石稀，最后一克拉的效用高。价值理论从此从"客观成本"转向"主观评价"。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 沙漠里的水：同一瓶水，两个价格</summary><p>在城市超市，一瓶水2元；在沙漠里迷路三天，这瓶水你愿意用全部家当换。水没变，变的是"最后一单位对你有多重要"。这像你家的电：夏天开一台空调不觉珍贵，停电三小时后，来电那一刻你欢呼——稀缺程度决定价值，而不是这东西"总体上多有用"。</p></details>
+      <details class="story"><summary>② 自助餐的第一盘与第五盘</summary><p>进自助餐厅时第一盘龙虾让你幸福得想哭，第三盘已经勉强，第五盘只是"不吃白不吃"。同一盘虾，效用一路递减。所以自助餐限时会让人"撑着吃完"——因为边际效用已经接近零甚至为负。这像追剧：第一集欲罢不能，第十集只是习惯性点下一集。</p></details>
+      <details class="story"><summary>③ 第二杯半价：商家比你更懂边际</summary><p>奶茶店第二杯半价，因为你已经喝过第一杯，第二杯对你的效用降低了，只有降价你才会买。这就是按边际效用定价。这像游乐园夜场票便宜、健身房年卡越用越"便宜"——商家在你的边际效用曲线上精打细算。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>等边际原则：把最后一元钱花在最值的地方</h3></div>
+      <p class="kp-body">消费者均衡的条件是 <span class="term">MU₁/P₁ = MU₂/P₂ = …</span>：每一块钱在各种用途上带来的边际效用相等。这条原则通吃一切稀缺资源配置问题——不仅是钱，还有时间、注意力、精力。它是"理性选择"最简约的表达。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 月底只剩100元：吃饭还是看电影？</summary><p>月末钱包只剩100元，你会想：吃顿好的带来的满足，和看一场电影加上两顿泡面比，哪个更值？理性答案是：把这100元放到"每一元都产生相同满足"的组合上。这像你在自助餐盘里分配空间：龙虾多拿点、炒饭少拿点，直到"再换一口都不划算"。</p></details>
+      <details class="story"><summary>② 点菜时的取舍：多一道菜还是多一瓶酒</summary><p>十个人的饭局，预算固定。你会本能地问：再加一道水煮鱼，还是把饮料升级成好酒？这个"最后一口该给谁"的抉择，就是等边际原则在餐桌上运行。这像你装修房子：最后一万块花在厨房还是卫生间——答案取决于哪边"再投入的回报更低"。</p></details>
+      <details class="story"><summary>③ 把"元"换成"小时"：时间的最优分配</summary><p>加班两小时赚200元，还是陪孩子两小时？理性人会比较"最后一小时"在两处的边际收益。许多人后悔的不是赚得少，而是时间配错了。这像手机电量剩20%：你是打开导航还是刷视频？电量是稀缺的，边际效用在替你投票。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>供需剪刀与弹性：马歇尔的工具箱</h3></div>
+      <p class="kp-body">马歇尔把供需画成一把剪刀（缺一刃都剪不动），并引入<span class="term">弹性</span>——数量对价格的敏感度。弹性解释了丰收悖论、税负归宿（谁真正承担税收）与"薄利多销"的边界。至今仍是商业决策的第一工具。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 丰收悖论：谷贱伤农</summary><p>风调雨顺，粮食大丰收，农民却哭了——因为粮食需求缺乏弹性，价格暴跌的幅度超过销量增加的幅度，总收入反而下降。这像全小区都开了奶茶店：总量多了，每家赚得却少了。所以当你在新闻里看到"倒牛奶"，背后往往不是没产量，而是弹性。</p></details>
+      <details class="story"><summary>② OPEC的算盘：减产为什么能增收</summary><p>石油需求短期缺乏弹性（你不会因为油价涨10%就不开车），所以OPEC减产一点，价格大涨，总收入反而增加。这像演唱会门票：主办方少放两千张票，票价抬高，总收入更高——弹性决定了"多卖"还是"贵卖"。</p></details>
+      <details class="story"><summary>③ 高峰期溢价：打车为什么突然变贵</summary><p>下雨天需求暴涨，而司机数量短期固定（供给缺乏弹性），唯一的平衡办法就是涨价，让愿意付的人先走。这热门景区一瓶水20元：不是老板变坏了，是那一刻的稀缺程度变了。理解弹性，你就理解了"贵"的大部分原因不是道德问题。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 效率</span><h3>一般均衡、帕累托最优与市场失灵（外部性）</h3></div>
+      <p class="kp-body">瓦尔拉斯用"拍卖人"刻画所有市场同时出清；福利经济学第一定理说：<span class="term">竞争均衡是帕累托最优</span>（无法在不损害任何人的情况下让某人更好）。但前提极苛刻——无外部性、无垄断、信息完全。庇古因此提出<span class="term">外部性内部化（庇古税）</span>，这是"市场失灵"进入政策的第一道门。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 上游工厂与下游渔夫：谁该为污染付钱</summary><p>化工厂排污赚了钱，下游渔夫一网鱼都没捞着。市场不会自动处理这笔账——这就是外部性。庇古的方案是向排污者征税，让"私人成本＝社会成本"。这像宿舍里有人半夜打游戏：他爽了，别人睡不着；舍规让他戴耳机，就是让"便宜"回到他自己身上。</p></details>
+      <details class="story"><summary>② 分蛋糕：什么叫"不能再改进了"</summary><p>三个人分一块蛋糕，若在不减少任何人份额的前提下，已经无法让某人多得一点，就叫帕累托最优。注意：它不保证公平——一个人拿99%、两人各0.5%，也可能是帕累托最优。这像办公室排班：已经没有"让某人更舒服而不打扰别人"的余地了，但未必人人满意。</p></details>
+      <details class="story"><summary>③ 碳交易市场：把看不见的污染标上价格</summary><p>欧盟碳市场给每家企业发排放配额，超标要买、减排可卖。于是"少排碳"变成了能赚钱的事——这就是庇古税的市场化版本。这像小区给每户发"垃圾额度"，倒得少可以卖额度给邻居：环保突然有了价格，行为就跟着变了。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 6 ============ -->
+<section class="school" id="s6" style="--accent:var(--s6)">
+  <div class="school-head">
+    <div class="school-num">06</div>
+    <div>
+      <h2>奥地利学派 <span class="en">AUSTRIAN SCHOOL</span></h2>
+      <p class="school-meta">1871— · 卡尔·门格尔、庞巴维克、米塞斯、哈耶克、柯兹纳、罗斯巴德</p>
+      <p class="school-slogan">"市场不是一个状态，而是一个过程；价格不是数字，而是分散知识的信号。"</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>有目的的行动人；主观价值、时间偏好、根本不确定性</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>方法论个人主义 + 主观主义 + 演绎（拒绝总量与计量）</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>迂回生产（时间结构）+ 企业家发现 + 价格传递分散知识</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>危机理论</b><span>信贷扩张压低利率 → 不当投资 → 加息后必然清算</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>反计划、反通胀、健全货币、让市场过程自行纠错</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>主观价值与时间偏好：利息来自"不耐"，不是来自机器</h3></div>
+      <p class="kp-body">门格尔把价值彻底主观化（价值在人心里，不在物里）；庞巴维克进一步说：<span class="term">利息的根源是时间偏好——人们偏好现在的财货甚于未来的同质财货</span>。这与"利息源于资本生产力"（新古典）或"源于剥削"（马克思）形成三方对立，是三派分歧的最小切口。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 同一瓶水：在沙漠与在超市是两件东西</summary><p>一瓶矿泉水，在超市货架上2元，在沙漠里能换一条命。水没变，"此刻此地这瓶水对你有多要紧"变了。奥派由此说：价值不在物的属性里，而在人的评价里。这像同一首歌，失恋时听哭，热恋时听笑——歌没变，心变了。</p></details>
+      <details class="story"><summary>② 今天的100元 vs 一年后的110元</summary><p>为什么必须多给10元你才肯等一年？因为"现在"比"以后"值钱——这就是时间偏好，利息就是它的价格。这像你愿意为了"今天吃到"排队两小时，却不愿为"下周送到"多等一分钟：不耐是人的本性，利息只是给这份不耐开的价。</p></details>
+      <details class="story"><summary>③ 分期付款买手机的年轻人</summary><p>一台8000元的手机，分期24期每月380元，总付9120元。多付的1120元就是"现在就要"的价格。奥派会说：这不是被坑，而是你在为自己的时间偏好付费。这像自助餐"现在吃"比"明天吃"更贵——你付的是急切的溢价。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>迂回生产：先做工具，再享成果</h3></div>
+      <p class="kp-body">庞巴维克：<span class="term">先花时间生产"中间品"（工具、机器、知识），再用它们生产消费品，生产率会大幅提高</span>。这就是"资本"的本质——时间上的结构化投入。副作用是：生产周期越长，对利率越敏感，危机也因此而生。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 鲁滨逊的渔网：饿一天换十天饱腹</summary><p>荒岛上，鲁滨逊每天徒手抓3条鱼。他决定饿一天编网，之后每天抓30条。放弃今天的3条鱼，换来未来十倍的收成——这就是迂回生产。这像学生放弃打游戏的两小时去学编程：眼前是损失，未来是十倍回报。</p></details>
+      <details class="story"><summary>② 读大学与造芯片：最长的迂回</summary><p>一个医学生要读十年才能独立执业；一条先进芯片产线要建五年才出片。这些"超长迂回"回报极高，却极脆弱——一旦资金链断了，半成品一文不值。这像炖一锅汤要八小时，中途关火，前面七小时全白费。</p></details>
+      <details class="story"><summary>③ 亚马逊亏二十年建的"网"</summary><p>贝索斯长期不盈利，把钱砸进仓储、物流、云计算，看似愚蠢，最后AWS成了最赚钱的部门。这就是迂回生产的企业版：先织网，再捕鱼。这像老农第一年不收成，只修水渠——来年整片地都活了。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>知识问题：价格是一条不需要谁全懂的信号</h3></div>
+      <p class="kp-body">哈耶克1945年《知识在社会中的运用》：知识<span class="term">分散在千万人的具体时空里</span>，任何中央机构都无法收集。价格体系是唯一能把这些碎片知识压缩成一个数、并让所有人据此行动的装置。由此引出米塞斯的<span class="term">社会主义经济计算不可能</span>论断。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 《我，铅笔》：没有一个人知道怎么造一支铅笔</summary><p>铅笔要用俄勒冈的雪松、斯里兰卡的石墨、马来西亚的橡胶、德国的黄铜、中国的黏土……涉及千万人、几十个国家。可没有谁坐在办公室指挥这一切，只有价格与订单在协调。这像一只蚂蚁看不懂整个蚁巢，蚁群却建起了城堡——秩序不必由某个头脑设计。</p></details>
+      <details class="story"><summary>② 苏联货架上的空与仓库里的满</summary><p>计划经济时代，莫斯科主妇排两小时队买面包，而仓库里积压着没人要的劣质皮鞋。原因不是人不努力，而是中央计划者拿不到"哪里缺什么、缺多少"的实时知识。这像你闭着眼睛给全家人买鞋：钱花了，尺寸全错。</p></details>
+      <details class="story"><summary>③ 2020年卫生纸抢购：价格替世界补货</summary><p>疫情初期卫生纸被抢空，超市没涨价，货架就一直空着；而在允许涨价的地方，价格上升信号立刻传给了工厂与物流，两周内补货到位。这像发烧：体温计不治病，但它告诉身体"哪里出了问题"——价格是经济的体温计，捂住它，病就藏起来了。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 危机</span><h3>奥地利商业周期：繁荣是信贷造的假象，衰退是必然的清算</h3></div>
+      <p class="kp-body">央行把利率压到自然利率以下 → 企业误以为储蓄真的变多了 → 启动过长的迂回项目（房地产、重工业）→ 资源被错配 → 一旦通胀抬头被迫加息 → <span class="term">不当投资暴露，衰退与失业到来</span>。因此奥派主张：衰退是治疗，刺激只会推迟并加重下一场病。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 1920年代的狂欢与1929年的清算</summary><p>20年代美联储低利率，信贷滚滚流入股市与房地产，人人觉得新时代来了。1928年一加息，泡沫破裂，十年大萧条。奥派说：病根在20年代那场廉价信贷的酒，而不在1929年那场醒酒。这像喝了三天兴奋剂的人，第四天必然虚脱——问题在于喝酒那三天。</p></details>
+      <details class="story"><summary>② 2008年次贷：低利率如何"发明"了买房需求</summary><p>2001年后美联储把利率压到1%，房贷月供低得让人误以为自己买得起，房价上涨又强化了错觉；2004年起加息，浮动利率月供飙升，断供潮引发全球危机。奥派会说：那些房子从一开始就是"被利率骗出来的需求"。这像商场打折时你买了一大堆衣服，回家发现并不合身——消费是真的，需要是假的。</p></details>
+      <details class="story"><summary>③ 2021—2022：零利率下的科技股与币圈潮汐</summary><p>2020—2021年全球零利率，钱几乎不要成本，科技股、加密货币、SPAC疯狂上涨；2022年美联储加息，资产价格集体腰斩。同一个资产，基本面没大变，只变了贴现率。这像潮水：涨潮时人人会游泳，退潮才知道谁没穿泳裤。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>企业家发现：利润来自"看见别人没看见的价差"</h3></div>
+      <p class="kp-body">柯兹纳把企业家定义为<span class="term">具备"警觉性"（alertness）的人</span>：他们发现被忽略的价差、被闲置的资源、被低估的机会，通过套利让市场趋于协调。企业家不是"第四种生产要素"，而是市场的纠错机制；利润是对发现的奖赏。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 路边捡到的20美元</summary><p>柯兹纳的经典例子：地上有20美元，大多数人走过没看见。捡起它的人没"生产"任何东西，却因警觉而获得了收益，并让"地上无钱"这一事实被修正。这像你在旧书摊用5元买到绝版书：你没创造价值，你发现了被错放的價值。</p></details>
+      <details class="story"><summary>② Airbnb：被闲置的房间是座金矿</summary><p>2008年两个付不起房租的设计师，发现会议期间全城酒店爆满，而无数人家里有空房间——他们把这两件事连起来，Airbnb诞生。资源一直都在，只是没人"看见"。这像小区里白天空着的车位、周末闲置的厨房：发现连接点的人，就是企业家。</p></details>
+      <details class="story"><summary>③ 信息差里的生意：从外贸到直播带货</summary><p>早期外贸商人赚的是"国内便宜、国外贵"的信息差；今天主播赚的是"工厂好货、消费者找不到"的匹配效率。形式变了，本质都是警觉性。这像媒人：他没生产爱情，却让两个互相需要的人终于见面。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 7 ============ -->
+<section class="school" id="s7" style="--accent:var(--s7)">
+  <div class="school-head">
+    <div class="school-num">07</div>
+    <div>
+      <h2>制度经济学（旧制度 → 新制度） <span class="en">INSTITUTIONAL ECONOMICS</span></h2>
+      <p class="school-meta">1900— · 凡勃伦、康芒斯、米切尔 | 新制度：科斯（1937/1960）、诺斯、威廉姆森、张五常</p>
+      <p class="school-slogan">"人不是理性的计算器，人是习惯与制度的产物；而制度决定交易成本，交易成本决定增长。"</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>有限理性 + 机会主义；人由习惯、文化、规则塑造</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>以"交易"为基本单位，比较制度、历史与案例分析</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>交易成本 &gt; 0；产权界定决定资源配置效率</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>动态</b><span>路径依赖：历史选择锁定长期轨迹；制度变迁决定兴衰</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>界定产权、降低交易费用、设计激励相容的合约</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>交易成本为正：新古典假设的"零摩擦世界"不存在</h3></div>
+      <p class="kp-body">科斯1937年问了一个没人问过的问题：<span class="term">既然市场这么好，为什么会有企业？</span>答案是有使用市场的成本——搜索、议价、签约、监督、执行。这些就是交易成本。把交易成本从零改成正数，整个经济学的结论都会改写。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 找装修公司：市场不是免费的</summary><p>你想装修，光是找靠谱的工长就跑了八家、谈了三周、签了二十页合同、还得天天去工地盯着。这些时间精力就是交易成本。这像你想买二手自行车：车本身300元，但比价、验车、讨价还价耗掉整个周末——"免费的市场"其实很贵。</p></details>
+      <details class="story"><summary>② 为什么公司里不用"每次都讨价还价"</summary><p>如果每次做事都要现谈价格，公司一天也运转不下去。老板给员工年薪，员工服从安排——用"权威"替代了"无数次议价"，这就是企业存在的理由。这像一家人做饭从不AA结算：不是不算账，是每天算账的成本太高。</p></details>
+      <details class="story"><summary>③ 淘宝为什么能做大：它卖的是"信任"</summary><p>中国电商的爆发不靠便宜，靠的是支付宝担保、信用评价、七天无理由——这些都是在降低"陌生人之间的交易成本"。这像村里赶集只敢跟熟人买，而超市让你敢买陌生品牌：制度把陌生人变成了可交易的对象。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>科斯定理：产权一旦界定清楚，谈判就能解决外部性</h3></div>
+      <p class="kp-body">《社会成本问题》(1960)：若交易成本为零且<span class="term">产权明确</span>，无论权利初始归谁，双方都会谈判到效率解——但权利的归属决定谁付钱给谁（分配不同）。真实世界交易成本不为零，因此<span class="term">法律如何界定权利、如何降低谈判成本，就至关重要</span>。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 养牛人与农夫：经典的那道篱笆</summary><p>牛跑进麦田吃了庄稼。若法律规定"牛必须关好"，牧人会修篱笆；若规定"麦田必须自保"，农夫会修篱笆。科斯说：只要权利清楚、谈判便宜，两边会选成本最低的方案——篱笆该谁修，跟"谁有理"无关，跟"谁修便宜"有关。这像宿舍空调开几度：先定好规则，吵架就少了。</p></details>
+      <details class="story"><summary>② 楼上的狗叫：权利归谁，谁就能要价</summary><p>楼上狗半夜叫，楼下睡不着。若法律说"居民有权安宁"，楼下可要求赔偿或禁养；若说"养狗自由"，楼下就得自己出钱装隔音或补贴楼上买消音器。效率结果可能一样（狗都闭嘴了），但谁掏钱完全不同。这解释了为什么"产权界定"既是法律问题，也是分配问题。</p></details>
+      <details class="story"><summary>③ 碳排放权：初始配额送给了谁</summary><p>碳市场总量定了，效率就定了；但配额是免费发给电厂，还是拍卖给所有人，决定了千亿级的财富归属。这就是为什么碳配额分配是国际谈判中最激烈的部分。这像切蛋糕：蛋糕大小定了，但"由谁来切、第一刀给谁"才是真正的战场。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 动态</span><h3>制度决定长期增长：诺斯的答案</h3></div>
+      <p class="kp-body">诺斯《西方世界的兴起》：技术、资本、教育都不是根，<span class="term">"包容性制度"（保护产权、约束权力、开放进入）才是长期增长的根本原因</span>；"攫取性制度"让少数人获利，增长不可持续。阿西莫格鲁与罗宾逊的《国家为什么会失败》是这一命题的现代普及版。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 同一座岛，两个国家：海地 vs 多米尼加</summary><p>加勒比海伊斯帕尼奥拉岛，西边海地、东边多米尼加，地理、气候、资源几乎一样，人均收入却差数倍——差在殖民者留下的制度：一个保护产权、一个掠夺榨取。这像同一片土壤，一位园丁修渠施肥、一位只顾摘果：十年后土地完全两样。</p></details>
+      <details class="story"><summary>② 朝鲜与韩国：同一民族的两个实验</summary><p>1953年停战线上，两边的人同种同源、地形相似；七十多年后，一边人均GDP数万美元、一边不足两千。制度与产权的差异，把同一批人推向了完全不同的命运。这像同卵双胞胎被不同家庭收养：基因一样，人生迥异。</p></details>
+      <details class="story"><summary>③ 专利制度：让"想法"能卖钱</summary><p>一款新药研发要十年、十亿美元。若无专利保护，仿制药第二天就上市，谁还研发？专利制度用"有期的垄断"换"持续的发明"。这像村里规定"谁开垦的荒地归谁三年"：一旦劳动成果有保障，荒地立刻变成良田。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 动态</span><h3>路径依赖：历史不是背景，是枷锁</h3></div>
+      <p class="kp-body">制度与技术一旦被选定，会因<span class="term">协调效应、学习效应、既得利益</span>而自我强化，即使有更优方案也难以切换。所以"历史重要"（history matters），改革必须考虑切换成本与渐进路径。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① QWERTY键盘：为"打慢一点"而生的布局</summary><p>19世纪打字机容易卡键，设计者故意把常用字母分散，让人打不快。如今机械卡键早不存在，更高效的Dvorak布局也发明了近百年，全世界仍在用QWERTY——因为所有人、所有键盘、所有教材都已被锁定。这像你家老房子的承重墙：明明位置不合理，但拆掉整栋楼都要动。</p></details>
+      <details class="story"><summary>② 铁路轨距与罗马马车：两千年前的马屁股</summary><p>传说英国铁路轨距沿用马车轮距，后者来自罗马战车，而罗马战车的宽度由两匹马的屁股决定；航天飞机助推器宽度又受铁路隧道限制。传说有夸张成分，但道理是真的：早期一个随意的选择，会在两千年后限制火箭的尺寸。这像你第一次填错的表格模板，被全公司沿用十年。</p></details>
+      <details class="story"><summary>③ 中国渐进改革：双轨制为何比"休克"走得稳</summary><p>1980年代的价格双轨制、经济特区试点，正是承认路径依赖的智慧：不改存量、先动增量，用"增量改革"降低切换成本。对比俄罗斯"休克疗法"的剧烈阵痛，渐进路径让巨型经济体保持了连续性。这像给行驶中的车换轮胎：不能停下，只能一个一个换。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>凡勃伦：炫耀性消费与"有闲阶级"</h3></div>
+      <p class="kp-body">1899年《有闲阶级论》：人们购买某些商品<span class="term">不是因为它们有用，而是为了展示地位</span>——即"凡勃伦商品"：价格越高，需求反而可能越大。这是对"需求曲线向下倾斜"的直接挑战，也是消费社会学的起点。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 爱马仕与配货制：越难买越想买</summary><p>一个包本身的功能，几百元的包也能满足；但限量、配货、排队制造了"稀缺的证明"，恰恰是这种难以获得，让它成为身份的凭证。这像朋友圈晒的米其林：吃的不是菜，是"我能在这儿吃饭"这件事。</p></details>
+      <details class="story"><summary>② 学区房：买的不是房子，是入场券</summary><p>同样的老破小，挂上名校学区，价格翻倍。买家追求的不是居住品质，而是位置的信号价值。这像演唱会前排：视野未必最好，但"我在前排"这件事在网上值钱。</p></details>
+      <details class="story"><summary>③ 限量球鞋与盲盒：稀缺是被设计出来的</summary><p>品牌刻意少发货、搞抽签，黄牛加价几倍，反而让更多人想要——这是凡勃伦效应的商业应用。这像小时候班里只有一个人有的玩具：不是它好玩，而是别人没有。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 8 ============ -->
+<section class="school" id="s8" style="--accent:var(--s8)">
+  <div class="school-head">
+    <div class="school-num">08</div>
+    <div>
+      <h2>凯恩斯主义（含新古典综合与新凯恩斯） <span class="en">KEYNESIAN ECONOMICS</span></h2>
+      <p class="school-meta">1936年《通论》起 · 凯恩斯 | 综合：希克斯IS-LM、萨缪尔森、托宾 | 新凯恩斯：曼昆、斯蒂格利茨、阿克洛夫</p>
+      <p class="school-slogan">"在长期，我们都死了。" —— 短期里，有效需求不足会让市场停在失业均衡上。</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>在不确定性下决策；"动物精神"驱动投资与消费</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>总量（宏观）分析：消费、投资、政府支出、净出口</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>有效需求决定产出；工资价格刚性阻碍自动出清</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>动态</b><span>乘数—加速数：支出减少 → 收入减少 → 支出再减少（螺旋）</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>逆周期需求管理：财政发力 + 货币配合；自动稳定器</span></div>
+      </div>
+      <div style="margin-top:14px; font-size:13.5px; color:#43536a">
+        <b>三层演化：</b>①凯恩斯原始版（刚性 + 不确定性 + 动物精神） → ②新古典综合（IS-LM/AD-AS，与微观均衡拼合，萨缪尔森"混合经济"） → ③新凯恩斯主义（为刚性补上微观基础：菜单成本、效率工资、协调失灵、信贷配给，并接受理性预期）
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>有效需求原理：推翻萨伊定律的那一步</h3></div>
+      <p class="kp-body">凯恩斯的核心：<span class="term">产出由总需求决定，而非由产能决定</span>；当消费与投资意愿不足，经济会稳定在"有失业的均衡"上——不是暂时的摩擦，而是可以长期滞留的状态。这是宏观经济学作为独立学科诞生的标志。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 闲置的机器与失业的工人并存</summary><p>1932年的英国，工厂产能闲置三成，三百万人失业。机器在，人在，缺的是"有人愿意下单"。古典学派说降工资就行了，凯恩斯说：人人都降工资，购买力也一起降，订单还是不来。这像一家餐厅厨子闲着、服务员闲着，只因为街上没人敢进店吃饭。</p></details>
+      <details class="story"><summary>② 蜜蜂寓言反转：节俭可能是有害的</summary><p>曼德维尔的蜜蜂：奢侈使蜂巢繁荣，节俭使其萧条。凯恩斯接过了这个悖论，称之为"节俭悖论"：一个人省钱是美德，所有人同时省钱则导致收入下降、储蓄总额反而减少。这像电影院里前排站起来：一个人看清了，所有人都站起来，谁也没看清。</p></details>
+      <details class="story"><summary>③ 家电下乡与消费券：现代版"制造需求"</summary><p>2008年后中国推出家电下乡、汽车以旧换新；2020年后各地发放消费券、搞"以旧换新"。政策逻辑是凯恩斯的：在需求塌陷时，用外部支出撬动内需链条。这像寒冬里给熄火的车搭电：不是车坏了，只是需要一次外来的启动。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>乘数效应与节俭悖论：一元政府支出能变成几元国民收入</h3></div>
+      <p class="kp-body">政府支出100万修路 → 工人拿到100万 → 花掉80万买东西 → 商店老板再花64万…… <span class="term">乘数＝1/(1−边际消费倾向)</span>。消费倾向越高，乘数越大。反之，需求收缩也会自我放大，这就是衰退为何来得又急又深。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 修一条路，养活一条街</summary><p>政府花100万修路，包工头拿钱发工资，工人去饭馆吃饭，饭馆老板进货，批发商再进货…… 100万在社会上转了几圈，最终可能带来300万的收入。这像往池塘扔一块石头：一圈圈波纹扩散出去，远大于石头本身。</p></details>
+      <details class="story"><summary>② 破窗谬误：巴斯夏的反面提醒</summary><p>巴斯夏说：孩子打破面包店的窗户，玻璃匠赚了钱，但面包店本可以用这笔钱买新鞋——被毁掉的财富没人看见。凯恩斯主义者补充：在正常时期这是对的（挤出效应），但在大萧条那种资源大量闲置时，新增支出确实能带来净增产出。这像救火时不能计较水费：平常要算账，紧急时可以不算。</p></details>
+      <details class="story"><summary>③ 消费券的杠杆：1元撬动3.5元</summary><p>多地消费券实践显示，1元政府补贴能带动3—4元的实际消费，且集中在餐饮、零售等受冲击最重的行业。关键在于"限时、限定用途"——逼着钱马上花出去，而不是存起来。这像给植物浇水要浇在根部：定向的、及时的水，才催得动生长。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>流动性偏好与流动性陷阱：利率也有"推不动"的时候</h3></div>
+      <p class="kp-body">凯恩斯说利率不是"储蓄的报酬"，而是<span class="term">放弃流动性的补偿</span>；当人人预期利率只会上升（或极度恐慌），大家宁可持有现金，货币需求无限大——<span class="term">流动性陷阱</span>，货币政策失效，只能靠财政政策。日本1990年代后与2008年后欧美都被认为逼近这一状态。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 零利率也没人借钱：日本的经验</summary><p>日本把利率降到接近零、甚至负利率，企业仍不投资、居民仍储蓄。利率再低，对未来没信心就是不借。这像超市全场一折，但你明天可能失业——你还是不会去买冰箱。货币政策能拉马到水边，却不能强迫它喝水。</p></details>
+      <details class="story"><summary>② 动物精神：投资靠的不是计算，是情绪</summary><p>凯恩斯说，投资决策往往源自"一种自发的、想要行动的冲动"，而非精确的期望值计算。股灾时的踩踏、楼市抢购时的狂热，都是动物精神。这像一群鸟突然一起转向：没有命令，情绪本身会传染。</p></details>
+      <details class="story"><summary>③ 2020年3月的"抢夺现金"</summary><p>疫情暴发时，全球投资者抛售一切——股票、债券、黄金——只想要美元现金。连最安全的资产都被卖掉，这就是极端的流动性偏好。这像火灾时所有人冲向同一个出口：不是出口最好，而是那一刻只要"能动的"。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 微观基础</span><h3>工资与价格刚性：为什么市场不"自动出清"</h3></div>
+      <p class="kp-body">新凯恩斯主义为凯恩斯补上微观基础：<span class="term">效率工资</span>（降薪损害士气与生产率）、<span class="term">菜单成本</span>（改价本身要花钱，小调整不值得）、长期合约、工会、信贷配给、协调失灵。有了刚性，需求冲击才会转化为<span class="term">数量（就业/产出）调整</span>，这就是失业的来源。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 福特5美元日薪：加薪反而更赚钱</summary><p>1914年福特把日薪从2.34美元提到5美元，看似亏了，实际离职率暴跌、生产率大涨、工人还买得起自己造的车。既然降薪会损害效率，企业宁可裁员也不降薪——这就是效率工资的逻辑。这像球队宁可裁掉替补，也不给主力降薪：一降，所有人心态都崩了。</p></details>
+      <details class="story"><summary>② 菜单成本：餐厅为什么不肯改价</summary><p>改一次菜单要重印、要通知渠道、要承受顾客抱怨，成本不小。所以小幅度的成本变动，商家选择"忍着不改"。千千万万个"忍着不改"加总起来，整个物价就黏住了。这像你手机里那张错的通讯录：改起来麻烦，就一直没改。</p></details>
+      <details class="story"><summary>③ 房租一年一签：价格是被合同钉住的</summary><p>租房合同一年一签、工资一年一调、供应链价格季度重谈——现实里大量价格是"约定"出来的，不是每秒随行就市的。这就是名义刚性。这像火车时刻表：不是不能调，但每次调都要重排整张表，所以只在换季时才动。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L4 政策</span><h3>需求管理：财政 vs 货币、自动稳定器与挤出效应</h3></div>
+      <p class="kp-body">凯恩斯的处方是<span class="term">逆周期</span>：萧条时扩大支出、减税、降息；过热时反向操作。后来被补充：财政有<span class="term">挤出效应</span>（政府借钱推高利率、挤掉私人投资）与时滞；因此<span class="term">自动稳定器</span>（累进税、失业保险）比临时决策更可靠。新凯恩斯则接受"规则化的相机抉择"与央行独立性。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 2008年四万亿：一次巨大的逆周期实验</summary><p>金融危机后，中国推出大规模刺激，基建、高铁、保障房齐上，短期内稳住了增长与就业；代价是地方债与部分产能过剩。这像给重病病人下猛药：救回来了，但肝肾负担要在之后几年慢慢还。</p></details>
+      <details class="story"><summary>② 失业保险：不需要谁开会就自动生效的稳定器</summary><p>经济下行，失业者自动领到救济，消费不至于断崖；经济好转，支出自动减少。无需等议会辩论三个月——这就是自动稳定器的价值。这像家里装了恒温器：温度一变它自己动，不用你半夜爬起来调。</p></details>
+      <details class="story"><summary>③ 挤出效应：政府花多了，私人就花少了</summary><p>政府大规模发债，会推高市场利率，企业贷款变贵、房贷变贵，私人投资被"挤"出去。所以凯恩斯主义的反对者说：财政刺激可能只是把钱从左手换到右手。这像家里孩子多，老大要报班花了钱，老二的夏令营就只能取消——预算有限，挤出是真实的。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 9 ============ -->
+<section class="school" id="s9" style="--accent:var(--s9)">
+  <div class="school-head">
+    <div class="school-num">09</div>
+    <div>
+      <h2>货币主义 · 理性预期 · 供给学派 <span class="en">MONETARISM &amp; NEW CLASSICAL</span></h2>
+      <p class="school-meta">1960— · 弗里德曼、施瓦茨、卢卡斯、萨金特、巴罗、基德兰德与普雷斯科特 | 供给学派：拉弗、蒙代尔</p>
+      <p class="school-slogan">"通货膨胀无论何时何地都是一种货币现象。" —— 而政策，会被人们的预期抵消。</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>理性预期：人们会用所有可得信息预测，并据此调整行为</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>微观基础 + 动态一般均衡 + 计量检验（卢卡斯批判）</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>长期货币中性；产出由供给侧（技术、激励、制度）决定</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>结论</b><span>菲利普斯曲线长期垂直；系统性的需求政策只改变通胀</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>规则优于相机抉择：货币供给稳定增长、央行独立、低边际税率</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>现代货币数量论：通胀永远是货币现象</h3></div>
+      <p class="kp-body">弗里德曼改写 MV＝PY：货币流通速度相对稳定，因此<span class="term">货币供给的持续超速增长必然带来通胀</span>；货币在长期是中性的（只改价格不改产出），短期内可扰动真实变量，但这种扰动不可靠、也不持久。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 魏玛德国：一个面包一万亿马克</summary><p>1923年德国，政府印钞支付赔款，物价每小时都在涨：早上能买一个面包的钱，下午只够买面包屑，最后面值印到100万亿马克。货币数量论最残酷的课堂就在这里：印出来的钱不会变出面包，只会让每个马克能换的面包变少。这像往汤里不停加水：汤没变多，只是越来越淡。</p></details>
+      <details class="story"><summary>② 委内瑞拉与津巴布韦：现代版恶性通胀</summary><p>21世纪的委内瑞拉，人们用秤称钞票买鸡，货币面值不断砍零又加零；津巴布韦曾发行100万亿面额钞票。共同点只有一个：财政赤字靠印钞弥补。这像一个家庭靠刷信用卡过日子：短期看似解决了，账单最终会以更凶的方式回来。</p></details>
+      <details class="story"><summary>③ 2021—2022美国通胀：撒钱 + 断供的双螺旋</summary><p>疫情期间大规模财政补贴叠加货币宽松，需求暴涨；同时供应链受阻，供给受限。货币主义者的判断是：没有那轮超常的货币扩张，通胀不会冲到四十年高位。这像往一个堵塞的水池里猛灌水：水多、出口小，水位必然暴涨。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>自然率假说与附加预期的菲利普斯曲线</h3></div>
+      <p class="kp-body">弗里德曼与费尔普斯分别指出：<span class="term">失业有由劳动市场结构决定的"自然率"</span>；扩张政策只能在人们预期滞后时短暂压低失业，一旦预期调整，失业回到自然率，只留下更高的通胀。长期菲利普斯曲线是一条竖线——1970年代的滞胀给出了残酷验证。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 1970年代滞胀：曲线崩了</summary><p>按当时的菲利普斯曲线，高通胀应换来低失业。可美国1973—1975年出现了通胀10%+失业8%的组合，教科书当场失效。弗里德曼说：你们忘了加"预期"——工人早就学会要求加薪跟上物价。这像老板年年发"惊喜红包"，第二年员工预期就有了，再发就不惊喜了。</p></details>
+      <details class="story"><summary>② 踩油门 analogy：车不会更快，只会更费油</summary><p>央行想把失业压到自然率以下，就像司机把油门踩到底：短时间内车速确实上去了，但很快就回到发动机能支撑的上限，只多烧了油（通胀）。这像用咖啡因提神：前两次有效，第三次只剩心悸。</p></details>
+      <details class="story"><summary>③ 沃尔克的痛苦抉择：先忍受衰退，再换回信誉</summary><p>1979年美联储主席沃尔克把利率推到20%，主动制造严重衰退，硬生生把通胀从13%压到3%。代价是大量失业与农场主的抗议，但此后二十年通胀预期被锚定。这像戒断：过程极痛苦，但换来长期健康。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>理性预期与卢卡斯批判：模型里的人会"看政策下菜"</h3></div>
+      <p class="kp-body">卢卡斯：人们用<span class="term">理性预期</span>（不犯系统性错误）形成判断，一旦政策规则改变，人们的行为规则也跟着变，因此<span class="term">用历史数据估计出来的关系，在政策变动后会失效</span>——这就是卢卡斯批判。它逼着宏观经济学重建微观基础（DSGE 模型）。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 减肥药实验：被试知道自己在被观察</summary><p>你用过去数据统计出"吃甜食少的人更瘦"，于是推出"少发甜食就能减肥"。可一旦政策公布，人们会提前囤糖、改用代糖、甚至故意吃更多"最后一顿"。旧关系失效了。这像公司宣布"末位淘汰"，员工立刻改变行为——制度一变，人就不一样了。</p></details>
+      <details class="story"><summary>② "上有政策，下有对策"：房地产限购的变形</summary><p>城市出台限购，市场上很快出现"假离婚""代持""以公司名义购房"。政策想减少购买，人们却换了方式继续买。这正是卢卡斯批判的日常版：被政策影响的人会重新优化自己的行为。这像堵住一个门，人群会找出十个窗。</p></details>
+      <details class="story"><summary>③ 光伏补贴退坡前的抢装潮</summary><p>当政府宣布未来补贴下调，企业不会按"过去补贴与装机量的关系"行事，而是在退坡前集中抢装、抢并网；退坡后装机骤降。政策制造的时间错位，全来自预期的变化。这像商场宣布"明天涨价"，今天所有人挤爆——今天的数据，明天不再成立。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 制度</span><h3>规则优于相机抉择：时间不一致性</h3></div>
+      <p class="kp-body">基德兰德与普雷斯科特（1977，2004年诺奖）：即使政策制定者心地善良，<span class="term">"以后再做最优决策"的承诺本身不可信</span>——到了明天，他总有动机背弃承诺（比如宣布低通胀后又制造意外通胀）。解法是<span class="term">制度性承诺</span>：央行独立、通胀目标制、按规则行事。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 父母说"下次不给你买了"，但每次都买</summary><p>孩子在超市哭闹，父母说"这次买，下次绝对不买"。孩子立刻学会：哭就有用，因为承诺不可信。政策也是这样——政府说"不会救市"，一旦危机来了还是救，于是市场下次赌得更大。这像"狼来了"：不一致性会摧毁信誉。</p></details>
+      <details class="story"><summary>② 政府承诺不没收外资，但真没收了</summary><p>一个发展中国家欢迎外资时承诺"绝不国有化"。等工厂建好、钱投进去了，政府发现没收能立刻赚一大笔——于是背约。结果：此后没人再来投资。这像借钱的亲戚第一回不还，第二回全家族都关门。</p></details>
+      <details class="story"><summary>③ 通胀目标制：把承诺写进制度</summary><p>新西兰1990年首创通胀目标制，把"2%"写进法律、赋予央行独立决策权、定期公布。市场信了，通胀预期就被锚定，政策反而不用太费劲。这像夫妻约定每月存钱自动转账：靠意志靠不住，靠制度才靠得住。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 供给</span><h3>拉弗曲线与供给学派：税率太高，税收反而更少</h3></div>
+      <p class="kp-body">供给学派把注意力从需求侧转到<span class="term">激励</span>：过高的边际税率削弱工作、储蓄、投资与创业的意愿，税基萎缩；降低税率可能反而增加税收。拉弗曲线（税率0与100%时税收都为0）是它的标志。1980年代里根与撒切尔据此推行减税与放松管制，效果至今争议不休。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 税率100%：一分钱都收不到</summary><p>如果赚到的每一分都要交税，没人会去赚——政府收入为零。税率0%时收入也是零。所以中间一定有个"最优税率"。这像果园主人定规矩：果子全归地主，农民就不种；全归农民，地主没收入；三七分，两边都有干劲。</p></details>
+      <details class="story"><summary>② 爱尔兰的低税率：把总部"吸"过来</summary><p>爱尔兰把企业所得税降到12.5%，苹果、谷歌、辉瑞等把欧洲总部设在那里，税收总量不降反增，还带旺了本地就业。这是供给学派最常被引用的现代案例。这像小区物业费低但服务好，反而吸引更多业主入住。</p></details>
+      <details class="story"><summary>③ 海南自贸港15%税率：用税率换产业</summary><p>中国对海南自贸港鼓励类企业实行15%企业所得税，吸引总部与高端人才落户。效果如何要看长期——因为企业迁移会受基础设施、人才、法治等综合影响，税率只是其中一环。这像开店选址：租金便宜很重要，但没人流也白搭。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学派 10 ============ -->
+<section class="school" id="s10" style="--accent:var(--s10)">
+  <div class="school-head">
+    <div class="school-num">10</div>
+    <div>
+      <h2>行为经济学与信息经济学 <span class="en">BEHAVIORAL &amp; INFORMATION ECONOMICS</span></h2>
+      <p class="school-meta">1970— · 卡尼曼与特沃斯基、塞勒、阿克洛夫、斯彭斯、斯蒂格利茨、迪弗洛</p>
+      <p class="school-slogan">"人不是理性的计算器，也不是自私的怪物——人是会算错的、也关心公平的人。"</p>
+    </div>
+  </div>
+  <div class="school-body">
+    <button class="expand-all" onclick="expandAll(this)">展开本学派全部故事</button>
+
+    <div class="frame">
+      <div class="frame-title">思维框架 · 用五步看世界</div>
+      <div class="frame-flow">
+        <div class="f-box"><b>人性假设</b><span>有限理性 + 有限自利 + 有限意志力（塞勒"三有限"）</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>分析方法</b><span>实验室实验 + 田野实验（RCT）+ 心理学引入决策模型</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>核心机制</b><span>启发式与偏误、前景理论、社会偏好、信息不对称</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>市场后果</b><span>价格偏离基本面；柠檬市场、逆向选择、道德风险</span></div>
+        <div class="arrow">→</div>
+        <div class="f-box"><b>政策处方</b><span>助推（Nudge）：改默认项、改表述、改信息呈现，不强迫</span></div>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>启发式与偏差：大脑靠"捷径"思考，捷径有固定的坑</h3></div>
+      <p class="kp-body">卡尼曼与特沃斯基：<span class="term">锚定效应</span>（先入数字影响判断）、<span class="term">可得性偏差</span>（越容易想起越觉得常见）、<span class="term">代表性偏差</span>（像不像某种典型）、<span class="term">过度自信</span>。这些不是随机的错误，而是<span class="term">可预测的系统性偏误</span>——可预测就意味着可被政策利用。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 划掉的原价：你以为在捡便宜</summary><p>衣服吊牌上印"原价1999"，旁边用红笔划掉写"999"。你根本不知道它到底值多少，但1999这个数字已经在你脑子里下了锚。这像你先看了三套800万的房子，再看600万的就觉得"便宜"——锚定不靠信息，靠先入为主。</p></details>
+      <details class="story"><summary>② 中介先带你看最差的房子</summary><p>房产中介的经典套路：先看两套又贵又破的，第三套平平无奇却显得"性价比超高"。你以为是自己比较出来的，其实是被安排过的。这像相亲时先见几个糟糕的对象，后面那位就格外顺眼。</p></details>
+      <details class="story"><summary>③ 可得性偏差：为什么我们怕飞机不怕楼梯</summary><p>空难新闻铺天盖地，你记住了，就高估飞行风险；而家里浴室滑倒致死的概率远高于空难，却没人天天报道。可得性偏差让我们按"想起来容易不容易"而不是"发生频率"估计风险。这像妈妈总担心孩子被拐，却不太担心孩子过马路看手机。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L1 假设</span><h3>前景理论：损失厌恶、参照依赖与框架效应</h3></div>
+      <p class="kp-body">1979年前景理论三块基石：<span class="term">参照依赖</span>（看的是变化量而非绝对量）、<span class="term">损失厌恶</span>（损失带来的痛苦约为等额收益快乐的两倍）、<span class="term">确定性效应与框架效应</span>（同一事实的不同表述改变选择）。它取代期望效用理论，成为描述性决策的新基准。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 丢100元 vs 捡100元</summary><p>捡到100元的开心，远小于丢掉100元的难受——实验上大约差两倍。所以人对"会失去"极度敏感。这像你手机掉地上碎屏的懊恼，远超买手机壳省下的那点钱带来的满足。</p></details>
+      <details class="story"><summary>② 死扛不卖的股票</summary><p>股票从20元跌到12元，很多人死活不肯卖——"只要不卖就不算亏"。一旦卖出，账面损失变成真实损失，痛苦翻倍，于是继续扛。这像你买了难看的衣服舍不得扔："都花钱了"——沉没成本加损失厌恶，双重锁死。</p></details>
+      <details class="story"><summary>③ 90%存活 vs 10%死亡</summary><p>医生对病人说"手术后90%的人活下来"，多数人同意手术；说"10%的人会死亡"，很多人拒绝。数字完全相同，框架不同，选择就变了。这像超市标"95%瘦肉"比标"5%肥肉"卖得好——话术不是欺骗，但确实塑造了决策。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>心理账户与禀赋效应：钱不是"通用"的，东西一拿到手就变贵</h3></div>
+      <p class="kp-body">塞勒：<span class="term">心理账户</span>——人们把钱按来源与用途分装进不同"账户"，对不同账户的钱态度完全不同；<span class="term">禀赋效应</span>——一旦拥有某物，对其估值立刻上升（与科斯定理"无关初始产权"直接冲突）。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 中奖的1000元花得比工资快</summary><p>同样是1000元，工资你会存起来，彩票中奖的却拿去请客——因为这笔钱被放进了"意外之财"账户。理性上，钱是可替代的；心理上，它们不通用。这像公司给的节日福利，你花起来比月薪大方得多。</p></details>
+      <details class="story"><summary>② 免费试用后取消会员有多难</summary><p>试用七天，你以为自己只是"试试"，可到期时取消的难受远超预期——因为东西已经在你的心理账户里了。禀赋效应被商家用得炉火纯青。这像商场"先试穿"：衣服一上身，你就开始想象它属于自己。</p></details>
+      <details class="story"><summary>③ 退税与补税：同样金额，两种心情</summary><p>退税3000元，你当"白来的钱"去旅游；要补税3000元，你痛得要命。可如果一开始就算准，两者都只是结算。心理账户让"结算方式"改变了消费。这像餐厅先付钱和后付钱：一样的账单，体验完全不同。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>现时偏见与双曲贴现：今天的自己和明天的自己打架</h3></div>
+      <p class="kp-body">人们对近期延迟的贴现率远高于远期——<span class="term">计划会不断被"再等一天"推翻</span>，这就是时间不一致（塞勒与拉宾）。解法是<span class="term">预先承诺机制</span>：自动加入养老金、自动储蓄、锁定合约——把未来的自己绑住。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 健身卡：买的时候最认真</summary><p>办卡那天你计划每周去三次；三个月后去了两次。买卡时的你和每周三晚上的你，是两个不同的人——后者永远选沙发。这像你周日晚上立志早起，周一早上按掉闹钟：意志力输给了"此刻"。</p></details>
+      <details class="story"><summary>② "明天再开始"的存钱计划</summary><p>你决定下个月开始每月存2000元。到了下个月，又推到下下个月——每一次"推后一天"当期的成本都很小，累积起来却没有尽头。这像减肥"吃完这顿再说"：每一顿都有理由。</p></details>
+      <details class="story"><summary>③ "明天存更多"（Save More Tomorrow）：塞勒的妙方</summary><p>塞勒设计：不要求员工现在少拿工资，而是承诺"下次加薪时把加薪的一部分自动存入养老金"。痛苦被推迟到未来，参与率从不到一半升至八成以上。这像给未来的自己设个闹钟：不靠意志，靠机制。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>信息不对称一：柠檬市场与逆向选择</h3></div>
+      <p class="kp-body">阿克洛夫1970年《柠檬市场》：当卖方比买方更了解质量，<span class="term">买方只愿出平均价 → 好货退出 → 均价再降 → 坏货挤出好货</span>，市场可能彻底崩溃。这解释了二手车、保险、网贷、招聘等一大类市场失灵，也为"制度为何存在"提供了功能解释。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 二手车：为什么好车卖不上价</summary><p>你不知道这台车是不是"柠檬"（有暗病），只肯出中间价；知道自己车好的车主不想卖，留下来的多是问题车，于是你更不敢出价。最后市场几乎只剩坏车。这像菜市场里你不敢买"散养土鸡"，因为真假的区分成本太高。</p></details>
+      <details class="story"><summary>② 保险市场的死亡螺旋</summary><p>保险公司按平均风险定价，健康人觉得不划算退出，剩下高风险者，保费被迫上涨，于是更多健康人退出——螺旋上升。这正是奥巴马医改要求"强制参保"的经济学理由。这像食堂按人均收费，吃得少的人不来，剩下大胃王，人均成本更高。</p></details>
+      <details class="story"><summary>③ P2P网贷爆雷：高利率吸来的正是最危险的人</summary><p>平台利率越高，越吸引那些本来就借不到钱、还款能力最差的人；而谨慎的借款人早就退出了。逆向选择叠加道德风险，最终大规模违约。这像一场只欢迎"最想赢的人"的赌局：留下来的，恰恰是最可能输光的人。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L2 机制</span><h3>信息不对称二：信号传递、筛选与道德风险</h3></div>
+      <p class="kp-body">斯彭斯：信息劣势方可以设计机制让对方<span class="term">"自曝身份"（筛选）</span>，优势方则可发出<span class="term">成本高昂、难以伪造的信号</span>（学历、保修、广告投入）；斯蒂格利茨补充<span class="term">道德风险</span>——签约之后，被保险的一方行为会变（上了车险就不锁车）。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 文凭是信号，不只是能力</summary><p>斯彭斯说：学历未必提高生产率，但它证明了"能坚持四年、通过考试"——这种能力对低能力者来说模仿成本太高，所以是有效信号。这像孔雀的尾巴：笨重、耗能，正因为昂贵才可信。</p></details>
+      <details class="story"><summary>② 保修与广告：花钱证明自己"跑不掉"</summary><p>为什么厂商愿意提供三年保修、砸巨资请明星代言？因为一旦发现质量差，这些投入全打水漂——沉没的成本本身就是"我不会骗你"的抵押。这像小伙子求婚时买一颗很贵的钻戒：贵，才显得真心。</p></details>
+      <details class="story"><summary>③ 上了保险就不锁车：道德风险</summary><p>买了全险之后，有人停车不再挑位置、甚至懒得锁车——因为损失由保险公司承担。保险公司因此设计免赔额、安装定位设备来约束行为。这像公司报销全额差旅后，员工开始点最贵的菜：不是人变坏了，是激励变了。</p></details>
+      </div>
+    </div>
+
+    <div class="kp">
+      <div class="kp-head"><span class="layer">L3 政策</span><h3>助推：不强迫，只改"选择架构"</h3></div>
+      <p class="kp-body">塞勒与桑斯坦：既然人有系统性偏误，就可以通过<span class="term">默认选项、信息呈现顺序、社会规范提示、简化流程</span>来引导更好的决策，同时保留选择自由（"自由家长主义"）。英国行为洞察小组（Nudge Unit）、各国"自动加入养老金"、器官捐献默认同意，都是其落地形态。</p>
+      <div class="stories"><div class="stories-lbl">故事 · 让直觉替你记住它</div>
+      <details class="story"><summary>① 默认值的力量：器官捐献率的鸿沟</summary><p>同样两个欧洲邻国，一个表格默认"愿意捐献"（不想捐要打勾），捐献率超过90%；另一个默认"不捐献"（愿意要打勾），不到20%。没有强迫任何人，只改了默认项。这像手机默认开启省电模式：多数人不会去改设置。</p></details>
+      <details class="story"><summary>② 自助餐里的摆放顺序</summary><p>把蔬菜沙拉放在取餐第一站、把炸鸡放在最后，人们自然吃得健康些；把小盘子换掉大盘子，总食量下降两成。没人被禁止吃炸鸡，只是路线上多了两步。这像超市把牛奶放在最深处：你不得不逛完全场。</p></details>
+      <details class="story"><summary>③ 短信提醒：一句"邻居都交了"胜过罚款威胁</summary><p>英国税务实验显示，在催缴信里加一句"你所在社区绝大多数人已按时缴税"，缴纳率显著提升——社会规范比威慑更便宜有效。这像小区电梯里贴"本楼90%的住户已垃圾分类"，比罚款通告管用。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="compare">
+  <div class="section-title"><h2>学派异同</h2><span class="en">COMPARISON · 分歧在哪一层</span></div>
+  <div class="lead">
+    教授的提醒：<b>学派之间真正的分歧，几乎从不发生在"事实"层面，而发生在"模型假设"层面。</b>
+    同一场衰退，十个人看到的是同一个数据，但因为他们假设了不同的市场出清速度、不同的理性程度、不同的制度摩擦，于是开出了完全相反的处方。
+    下面这张表，请把每一横排当作"一道必答的思考题"来读。
+  </div>
+
+  <table class="grid sticky-th">
+    <tr>
+      <th style="width:130px">维度</th><th>①重商</th><th>②重农</th><th>③古典</th><th>④马克思</th><th>⑤新古典</th>
+      <th>⑥奥地利</th><th>⑦制度</th><th>⑧凯恩斯</th><th>⑨货币/新古典宏观</th><th>⑩行为与信息</th>
+    </tr>
+    <tr><td>人性假设</td>
+      <td>逐利、国家竞争</td><td>受自然法支配</td><td>自利＋同情心</td><td>阶级地位塑造人</td>
+      <td>完全理性最大化</td><td>有目的的行动人（主观）</td><td>有限理性＋习惯</td><td>不确定下的情绪（动物精神）</td><td>理性预期</td><td>有限理性＋有限自利＋有限意志力</td></tr>
+    <tr><td>价值由什么决定</td>
+      <td>金银（货币即财富）</td><td>土地的"纯产品"</td><td>生产耗费的劳动/成本</td><td>社会必要劳动时间</td>
+      <td>最后一单位的边际效用</td><td>主观评价＋时间偏好</td><td>取决于制度与产权安排</td><td>短期由有效需求决定</td><td>长期由供给侧与货币量决定</td><td>受参照点、框架与偏误影响</td></tr>
+    <tr><td>时间视野</td>
+      <td>即期（金银存量）</td><td>年度生产循环</td><td>长期增长与分配</td><td>历史阶段（长周期）</td>
+      <td>静态均衡比较</td><td>跨期结构（生产周期）</td><td>长期制度演化</td><td><b>短期</b>（"长期我们都死了"）</td><td>长期（货币中性）</td><td>即时决策＋跨期偏误</td></tr>
+    <tr><td>市场观</td>
+      <td>零和竞技场</td><td>自然秩序的产物</td><td>自动调节（萨伊定律）</td><td>剥削与危机的场所</td>
+      <td>价格出清的装置</td><td><b>发现程序</b>（过程而非状态）</td><td>由制度降低交易成本</td><td>可能长期停在失业均衡</td><td>连续出清（除货币幻觉外）</td><td>会被偏误与信息不对称拖垮</td></tr>
+    <tr><td>政府角色</td>
+      <td>强力干预外贸</td><td>只征税、别插手</td><td>守夜人</td><td>消灭私有制</td>
+      <td>矫正外部性/垄断</td><td>反干预、健全货币</td><td>界定产权、降低交易费用</td><td>逆周期需求管理</td><td>按规则行事、少相机抉择</td><td>助推与信息披露</td></tr>
+    <tr><td>货币与通胀</td>
+      <td>金银越多越好</td><td>货币只是循环媒介</td><td>货币中性（面纱）</td><td>信用与资本积累的产物</td>
+      <td>货币数量论雏形</td><td>信贷扩张扭曲利率</td><td>货币本身是一种制度</td><td>利率由流动性偏好决定</td><td><b>通胀永远是货币现象</b></td><td>通胀预期受框架与叙述影响</td></tr>
+    <tr><td>危机根源</td>
+      <td>金银外流</td><td>流通受阻</td><td>外部冲击/政策失当</td><td><b>内生于积累机制</b></td>
+      <td>价格刚性与外部冲击</td><td>信贷造出的不当投资</td><td>制度僵化与交易成本上升</td><td>有效需求不足＋动物精神</td><td>货币供给失误＋政策扰动</td><td>羊群与叙事传染</td></tr>
+    <tr><td>方法论</td>
+      <td>账房经验归纳</td><td>有机体模型（经济表）</td><td>抽象演绎＋阶级分析</td><td>历史唯物主义</td>
+      <td>边际与均衡数学</td><td>个人主义演绎（反计量）</td><td>比较制度与历史案例</td><td>总量模型（IS-LM/AD-AS）</td><td>微观基础＋计量检验</td><td>实验与随机对照试验</td></tr>
+  </table>
+
+  <h3 style="margin:40px 0 6px; font-size:20px">同场辩论：六组决定性的对峙</h3>
+  <p style="font-size:14.5px; color:#5a6a7a; margin:0 0 14px">每一组都代表经济学至今仍在回答的一个根本问题。</p>
+
+  <div class="debate" style="--c1:var(--s1);--c2:var(--s3)">
+    <div class="vs">VS · 贸易是零和还是正和？</div>
+    <div class="left"><h4>重商主义</h4><p>世界财富固定，出口多于进口才叫赢；要关税、要补贴、要垄断殖民地。</p></div>
+    <div class="right"><h4>古典学派（李嘉图）</h4><p>按机会成本分工，双方可同时获益；自由贸易是正和游戏。</p></div>
+    <div class="left"><p style="color:var(--muted);font-size:13.5px">现代回声：芯片管制、出口补贴、产业政策的回潮。</p></div>
+    <div class="right"><p style="color:var(--muted);font-size:13.5px">现代回声：RCEP、区域贸易协定、全球供应链分工。</p></div>
+  </div>
+
+  <div class="debate" style="--c1:var(--s3);--c2:var(--s5)">
+    <div class="vs">VS · 价值来自客观成本还是主观效用？</div>
+    <div class="left"><h4>古典（劳动价值论）</h4><p>长期价格由生产耗费的劳动量决定；水有用却便宜的悖论无法解释。</p></div>
+    <div class="right"><h4>新古典（边际效用）</h4><p>价格由最后一单位的边际效用与稀缺性决定；水多则贱、钻稀则贵。</p></div>
+    <div class="left"><p style="color:var(--muted);font-size:13.5px">遗产：成本加成定价、投入产出分析。</p></div>
+    <div class="right"><p style="color:var(--muted);font-size:13.5px">遗产：需求曲线、弹性、消费者剩余。</p></div>
+  </div>
+
+  <div class="debate" style="--c1:var(--s4);--c2:var(--s5)">
+    <div class="vs">VS · 工资是剥削的残余还是边际产出？</div>
+    <div class="left"><h4>马克思</h4><p>工资买的是劳动力；劳动创造的价值大于工资，差额即剩余价值被无偿占有。</p></div>
+    <div class="right"><h4>新古典（克拉克）</h4><p>竞争性市场中，工资等于劳动的边际产出，要素各得其所，无所谓剥削。</p></div>
+    <div class="left"><p style="color:var(--muted);font-size:13.5px">关键前提：资本方拥有议价权与生产资料。</p></div>
+    <div class="right"><p style="color:var(--muted);font-size:13.5px">关键前提：市场完全竞争、无垄断与议价失衡。</p></div>
+  </div>
+
+  <div class="debate" style="--c1:var(--s6);--c2:var(--s5)">
+    <div class="vs">VS · 市场是一个"状态"还是一个"过程"？</div>
+    <div class="left"><h4>奥地利学派</h4><p>市场是充满无知与发现的连续过程；均衡是比喻，企业家发现与价格信号才是真实内容。</p></div>
+    <div class="right"><h4>新古典主流</h4><p>市场是可求解的均衡状态；一般均衡与帕累托最优是分析基准。</p></div>
+    <div class="left"><p style="color:var(--muted);font-size:13.5px">优势：能解释创新、创业与制度演化。</p></div>
+    <div class="right"><p style="color:var(--muted);font-size:13.5px">优势：可计算、可预测、可做政策模拟。</p></div>
+  </div>
+
+  <div class="debate" style="--c1:var(--s8);--c2:var(--s9)">
+    <div class="vs">VS · 面对衰退：该出手还是守规则？</div>
+    <div class="left"><h4>凯恩斯主义</h4><p>工资价格刚性，市场不会自动回到充分就业；逆周期财政＋货币，越快越好。</p></div>
+    <div class="right"><h4>货币主义／新古典宏观</h4><p>产出由供给侧决定，需求政策只制造通胀；稳定货币规则与预期锚定更可靠。</p></div>
+    <div class="left"><p style="color:var(--muted);font-size:13.5px">2008年后：量化宽松＋财政刺激成为主流。</p></div>
+    <div class="right"><p style="color:var(--muted);font-size:13.5px">2022年：通胀回归，紧缩与规则论重新抬头。</p></div>
+  </div>
+
+  <div class="debate" style="--c1:var(--s5);--c2:var(--s10)">
+    <div class="vs">VS · 人是理性的吗？市场需要被"助推"吗？</div>
+    <div class="left"><h4>新古典（理性人）</h4><p>偏好稳定、计算无误、只受预算约束；偏误是随机的噪声，长期会被学习消除。</p></div>
+    <div class="right"><h4>行为经济学</h4><p>偏误是系统性的、可预测的；改变默认项与呈现方式，就能改善结果而不剥夺自由。</p></div>
+    <div class="left"><p style="color:var(--muted);font-size:13.5px">反驳点：市场竞争与套利会淘汰犯错的决策者。</p></div>
+    <div class="right"><p style="color:var(--muted);font-size:13.5px">反驳点：套利有成本，且偏误往往集体发生（泡沫）。</p></div>
+  </div>
+
+  <h3 style="margin:44px 0 6px; font-size:20px">综合演练：同一场衰退，十派开什么处方？</h3>
+  <p style="font-size:14.5px; color:#5a6a7a; margin:0 0 14px">假设：某国失业率从5%升到9%，工厂闲置，物价不涨，年轻人不敢消费。</p>
+  <table class="grid">
+    <tr><th style="width:150px">学派</th><th>它诊断的病因</th><th>它开的处方</th><th>它会警告的副作用</th></tr>
+    <tr><td>重商主义</td><td>逆差导致金银外流、产业失血</td><td>关税、出口补贴、限制进口</td><td>贸易伙伴报复，物价上涨</td></tr>
+    <tr><td>重农学派</td><td>流通受阻、税赋压住了农业剩余</td><td>减税、放开流通、不干预</td><td>改革会触碰既得利益</td></tr>
+    <tr><td>古典</td><td>工资过高或政策扭曲，等待调整</td><td>降工资、平衡预算、自由贸易</td><td>调整期漫长，社会痛苦</td></tr>
+    <tr><td>马克思</td><td>积累过剩＋劳动者购买力不足</td><td>提高工资份额、社会化关键部门</td><td>资本外逃、投资下滑</td></tr>
+    <tr><td>新古典</td><td>价格刚性（最低工资、长期合约）阻碍出清</td><td>放松管制、增强劳动市场弹性</td><td>收入分配恶化</td></tr>
+    <tr><td>奥地利</td><td>之前低利率造成了不当投资，现在必须清算</td><td>停止刺激、允许破产、让资源重新配置</td><td>短期痛苦大，政治压力大</td></tr>
+    <tr><td>制度</td><td>制度僵化、产权不清、交易成本太高</td><td>产权改革、简化审批、法治保障</td><td>见效慢，需长期建设</td></tr>
+    <tr><td>凯恩斯</td><td>有效需求不足＋动物精神崩溃</td><td>基建、失业救济、降息、发消费券</td><td>挤出效应、债务累积</td></tr>
+    <tr><td>货币主义</td><td>此前货币供给失序，预期混乱</td><td>稳定货币增长、按规则办事、锚定预期</td><td>不解决结构性失业</td></tr>
+    <tr><td>行为与信息</td><td>信心崩塌＋信息不对称导致信贷冻结</td><td>明确指引（forward guidance）、担保、简化申请流程</td><td>预期管理一旦失信，代价极高</td></tr>
+  </table>
+
+  <div class="lead" style="border-left-color:var(--ink)">
+    <b>看懂这张表，你就掌握了经济学的"多重人格"。</b>现实中的政策从来不是纯的：2008年是凯恩斯的财政＋货币主义的量化宽松＋信息经济学的担保；2020年是凯恩斯的救助＋行为经济学的沟通；2022年又回到货币主义的紧缩。
+    <b>成熟的经济学者不是某一派的信徒，而是知道在什么情境下借用哪一派的眼镜。</b>
+  </div>
+</div>
+
+<div id="tree">
+  <div class="section-title"><h2>思想谱系</h2><span class="en">GENEALOGY · 谁从谁那里长出来</span></div>
+  <div class="tree">
+    <div class="trow"><span class="lab">前古典</span>
+      <span class="tn" style="--accent:var(--s1)"><b>1500—1750</b>重商主义</span>
+      → <span class="tn" style="--accent:var(--s2)"><b>1750s</b>重农学派（自然秩序·经济表）</span>
+      → <span class="tn" style="--accent:var(--s3)"><b>1776</b>古典政治经济学（斯密·李嘉图）</span>
+    </div>
+    <div class="trow"><span class="lab">第一次分岔</span>
+      古典 →
+      <span class="tn" style="--accent:var(--s4)"><b>1867</b>马克思（批判分支：剩余价值·危机）</span>
+      与
+      <span class="tn" style="--accent:var(--s5)"><b>1871</b>边际革命（主观价值分支）</span>
+    </div>
+    <div class="trow"><span class="lab">三支同源</span>
+      边际革命同生三子：
+      <span class="tn" style="--accent:var(--s5)">马歇尔·瓦尔拉斯 → 新古典主流（均衡）</span>
+      <span class="tn" style="--accent:var(--s6)">门格尔 → 奥地利学派（过程）</span>
+      <span class="tn" style="--accent:var(--s7)">凡勃伦 → 制度学派（习惯与演化）</span>
+    </div>
+    <div class="trow"><span class="lab">宏观论战</span>
+      <span class="tn" style="--accent:var(--s8)"><b>1936</b>凯恩斯《通论》（反萨伊定律）</span>
+      → 被 <span class="tn" style="--accent:var(--s5)">萨缪尔森"新古典综合"（IS-LM）</span>
+      → 被 <span class="tn" style="--accent:var(--s9)"><b>1970s</b>货币主义与理性预期革命（卢卡斯批判）</span> 反击
+      → 回应为 <span class="tn" style="--accent:var(--s8)">新凯恩斯主义（刚性微观基础）</span>
+    </div>
+    <div class="trow"><span class="lab">制度支线</span>
+      旧制度（凡勃伦·康芒斯） → <span class="tn" style="--accent:var(--s7)">科斯（交易成本·产权）</span> → <span class="tn" style="--accent:var(--s7)">诺斯（制度与增长）·威廉姆森（治理结构）</span>
+    </div>
+    <div class="trow"><span class="lab">最近的革命</span>
+      <span class="tn" style="--accent:var(--s10)">1979 前景理论（卡尼曼·特沃斯基）</span>
+      + <span class="tn" style="--accent:var(--s10)">1970 柠檬市场（阿克洛夫）·信号（斯彭斯）·道德风险（斯蒂格利茨）</span>
+      → <span class="tn" style="--accent:var(--s10)">助推、田野实验与"行为政策"</span>
+    </div>
+  </div>
+</div>
+
+<div id="end">
+  <div class="section-title"><h2>结课的话</h2><span class="en">FINAL LECTURE · 教授的三条忠告</span></div>
+  <div class="lead" style="border-left-color:var(--s3)">
+    <b>忠告一 · 先问问题，再记答案。</b>每个学说都是对某个具体时代难题的回答。重商主义回答"国家如何富强"，凯恩斯回答"为什么机器闲着而人在挨饿"。脱开问题背答案，等于把地图当成地形。
+  </div>
+  <div class="lead" style="border-left-color:var(--s7)">
+    <b>忠告二 · 检查假设，而不是争论结论。</b>两派结论相反，90%的情况下是假设不同：市场出不出清？人理不理性？交易成本是否为零？信息对称吗？把假设摆到桌面，争论立刻清晰。
+  </div>
+  <div class="lead" style="border-left-color:var(--s10)">
+    <b>忠告三 · 学派是工具箱，不是信仰。</b>短期需求塌陷用凯恩斯，长期制度瓶颈用诺斯，技术扩散与创新用熊彼特和奥地利，价格信号与资源配置用马歇尔，人的偏误与政策落地用塞勒。<b>真正的判断力，在于知道此刻该拿起哪一把工具。</b>
+  </div>
+  <div class="lead" style="border-left-color:var(--gold)">
+    最后送给各位一句我常写在黑板角落的话：<br>
+    <b style="font-size:16px">"经济学的历史不是真理取代谬误的历史，而是人类的自我理解不断加深的历史。你的任务不是站队，而是学会在恰当的场合，戴上恰当的眼镜。"</b>
+  </div>
+</div>
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>本讲义的使用方式</h3>
+        <p>① 先读每个学派的"思维框架"五步流，把它当作看世界的一副眼镜；
+        ② 再看知识点，注意层级标记（L1假设 → L2机制 → L3动态/推论 → L4政策）；
+        ③ 最后读故事——故事不是为了生动，而是为了把命题钉进直觉，让你下次在菜市场、在公司、在新闻里一眼认出它。</p>
+      </div>
+      <div>
+        <h3>建议延伸阅读</h3>
+        <ul>
+          <li>斯密《国富论》《道德情操论》</li>
+          <li>马克思《资本论》第一卷</li>
+          <li>马歇尔《经济学原理》</li>
+          <li>凯恩斯《就业、利息和货币通论》</li>
+          <li>哈耶克《知识在社会中的运用》</li>
+          <li>科斯《企业的性质》《社会成本问题》</li>
+          <li>诺斯《制度、制度变迁与经济绩效》</li>
+          <li>卡尼曼《思考，快与慢》、塞勒《助推》</li>
+        </ul>
+      </div>
+      <div>
+        <h3>自测：你能回答吗</h3>
+        <ul>
+          <li>为什么水便宜而钻石贵？</li>
+          <li>为什么丰收了农民反而吃亏？</li>
+          <li>为什么会有"倒牛奶"和失业并存？</li>
+          <li>为什么企业宁可裁员也不降薪？</li>
+          <li>为什么二手车市场容易崩坏？</li>
+          <li>为什么零利率也可能救不了经济？</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip">讲义用途说明：本页为经济思想史的教学性梳理，人物、命题与年份按通行教科书口径呈现；故事多为生活化类比，用于建立直觉，不等同于严格的历史考据或实证结论。现实政策分析请以最新数据与专业研究为准。</div>
+  </div>
+</footer>
+
+<button id="top-btn" title="回到顶部">↑</button>
+
+<script>
+function expandAll(btn){
+  var sec = btn.closest('.school');
+  var ds = sec.querySelectorAll('details.story');
+  var closed = Array.prototype.filter.call(ds, function(d){ return !d.open; });
+  if(closed.length){
+    closed.forEach(function(d){ d.open = true; });
+    btn.textContent = '收起本学派全部故事';
+  } else {
+    ds.forEach(function(d){ d.open = false; });
+    btn.textContent = '展开本学派全部故事';
+  }
+}
+// 导航高亮
+var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+window.addEventListener('scroll', function(){
+  var y = window.scrollY + 120, cur = -1;
+  secs.forEach(function(s,i){ if(s && s.offsetTop <= y) cur = i; });
+  links.forEach(function(a,i){ a.classList.toggle('on', i === cur); });
+  var tb = document.getElementById('top-btn');
+  tb.style.display = window.scrollY > 700 ? 'block' : 'none';
+});
+document.getElementById('top-btn').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
